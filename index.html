@@ -15,6 +15,7 @@
 <meta property="og:description" content="체리·ChatGPT·Claude의 현황을 한 화면에서.">
 <meta property="og:type" content="website">
 <link rel="alternate" type="application/json" href="./status.json">
+<link rel="alternate" type="application/json" href="./meeting.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%23FAF7F2%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23EDB2B2%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M50%208v8%27%20stroke-width%3D%277%27%2F%3E%3Cpath%20d%3D%27M34%2027h32%27%20stroke-width%3D%2711%27%2F%3E%3Cpath%20d%3D%27M50%2036L22%2086%27%20stroke-width%3D%2712%27%2F%3E%3Cpath%20d%3D%27M50%2036l28%2050%27%20stroke-width%3D%2712%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2760%27%20r%3D%273.8%27%20fill%3D%27%234A3B3B%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2760%27%20r%3D%273.8%27%20fill%3D%27%234A3B3B%27%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%23FAF7F2%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23EDB2B2%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M50%208v8%27%20stroke-width%3D%277%27%2F%3E%3Cpath%20d%3D%27M34%2027h32%27%20stroke-width%3D%2711%27%2F%3E%3Cpath%20d%3D%27M50%2036L22%2086%27%20stroke-width%3D%2712%27%2F%3E%3Cpath%20d%3D%27M50%2036l28%2050%27%20stroke-width%3D%2712%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2760%27%20r%3D%273.8%27%20fill%3D%27%234A3B3B%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2760%27%20r%3D%273.8%27%20fill%3D%27%234A3B3B%27%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -308,6 +309,63 @@
   .milestones small{display:block;font-size:10.5px;color:var(--espresso-soft);margin-top:1px}
   .empty-note{margin-top:14px;font-size:10.5px;color:var(--espresso-soft);text-align:center;padding:10px;border-radius:12px;background:var(--cream);border:1px dashed #E5DACA}
 
+  /* meeting room */
+  .meeting-top{border-radius:16px;padding:13px 15px 12px;background:linear-gradient(140deg,#FFF7F6,#FDFBF7);border:1px solid #F3E1E1}
+  .meeting-top .lbl{display:block;font-size:9px;letter-spacing:.14em;color:#B47272;margin-bottom:2px}
+  .meeting-top .tp{font-size:14px;font-weight:700;letter-spacing:-.3px;line-height:1.42;margin:0 0 8px}
+  .meeting-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:10px;color:var(--espresso-soft)}
+  .sum-pill{
+    display:inline-flex;align-items:center;gap:4px;max-width:100%;
+    background:#fff;border:1px solid #E1E7D5;border-radius:999px;padding:3px 9px;
+    color:#6E7C55;font-size:10px;line-height:1.4;
+  }
+  .sum-pill::before{content:"";flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:var(--sage)}
+  .meeting-meta .upd{font-variant-numeric:tabular-nums}
+
+  .chat{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:12px}
+  .msg{display:flex;gap:9px;align-items:flex-start}
+  .msg .av{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+  .msg .body{min-width:0;flex:1 1 auto}
+  .msg .head{display:flex;align-items:baseline;gap:6px;margin-bottom:3px}
+  .msg .head b{font-size:11.5px;letter-spacing:-.2px}
+  .msg .head time{font-size:9.5px;color:#A79A93;font-variant-numeric:tabular-nums}
+  .bub{
+    padding:9px 12px;border-radius:4px 14px 14px 14px;
+    font-size:12px;line-height:1.62;white-space:pre-wrap;word-break:break-word;
+    border:1px solid var(--line);background:#FFFDF9;
+  }
+  .msg[data-a="cherry"] .bub{background:var(--pink-soft);border-color:#F3D6D6}
+  .msg[data-a="cherry"] .head b{color:#B96E6E}
+  .msg[data-a="chatgpt"] .bub{background:var(--teal-soft);border-color:#CDE7DF}
+  .msg[data-a="chatgpt"] .head b{color:#0B8168}
+  .msg[data-a="claude"] .bub{background:var(--clay-soft);border-color:#F1D6C9}
+  .msg[data-a="claude"] .head b{color:#B4562F}
+  .msg[data-a="guest"] .head b{color:var(--espresso-soft)}
+  .msg .bub .ty{display:block;font-size:8.5px;letter-spacing:.1em;color:var(--espresso-soft);margin-bottom:2px}
+  .chat-empty{
+    font-size:11px;color:var(--espresso-soft);text-align:center;line-height:1.6;
+    padding:16px 12px;border-radius:13px;background:var(--cream);border:1px dashed #E5DACA;
+  }
+
+  .promptbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:8px 0 9px}
+  .copybtn.main{
+    background:#FFF7F6;border-color:var(--pink-deep);color:#B47272;
+    font-weight:600;font-size:11.5px;padding:7px 14px;
+  }
+  .copybtn.main:hover{background:var(--pink-soft)}
+  .promptnote{font-size:10px;color:var(--espresso-soft);line-height:1.45;min-width:0;flex:1 1 150px}
+  .promptfold{margin:0 0 4px}
+  .promptfold summary{
+    cursor:pointer;list-style:none;font-size:10.5px;color:#6E7C55;
+    padding:6px 10px;border-radius:9px;background:var(--sage-soft);border:1px solid #E1E7D5;
+    display:block;
+  }
+  .promptfold summary::-webkit-details-marker{display:none}
+  .promptfold summary::before{content:"▸ ";font-size:9px}
+  .promptfold[open] summary::before{content:"▾ "}
+  .promptfold[open] summary{margin-bottom:7px}
+  .promptfold pre.code{max-height:260px;overflow:auto}
+
   /* connect */
   .urlbox{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--cream);border:1px solid #F0E8DB;margin-bottom:4px}
   .urlbox code{flex:1 1 auto;min-width:0;font-family:var(--mono);font-size:10.5px;color:#5F6E4A;word-break:break-all;line-height:1.45}
@@ -522,6 +580,9 @@
     <button class="roomtab" role="tab" aria-selected="true" aria-controls="room-sns" data-room="sns">
       <span class="ico" aria-hidden="true">📱</span><span class="nm">콘텐츠</span>
     </button>
+    <button class="roomtab" role="tab" aria-selected="false" aria-controls="room-meeting" data-room="meeting">
+      <span class="ico" aria-hidden="true">💬</span><span class="nm">회의실</span>
+    </button>
     <button class="roomtab" role="tab" aria-selected="false" aria-controls="room-schedule" data-room="schedule">
       <span class="ico" aria-hidden="true">📅</span><span class="nm">일정</span>
     </button>
@@ -599,6 +660,42 @@
         <li><span class="pt" aria-hidden="true">●</span><span class="t">네이버 블로그 · 티스토리 이중 발행 형식 정리</span></li>
         <li><span class="pt" aria-hidden="true">●</span><span class="t">투파인드피터 잠실점 방문 콘텐츠</span></li>
       </ul>
+    </section>
+
+    <!-- 회의실 -->
+    <section class="panel" id="room-meeting" role="tabpanel" aria-label="아이디어 회의실">
+      <h2>💬 아이디어 회의실</h2>
+      <p class="lead">한 주제로 체리·ChatGPT·Claude가 돌아가며 의견을 보태는 방</p>
+
+      <div class="meeting-top">
+        <span class="lbl">오늘의 주제</span>
+        <div class="tp" id="meetingTopic">회의 주제 불러오는 중…</div>
+        <div class="meeting-meta">
+          <span class="sum-pill" id="meetingSummary">상태 불러오는 중</span>
+          <span class="upd" id="meetingUpdated">—</span>
+        </div>
+      </div>
+
+      <ul class="chat" id="meetingChat" aria-live="polite">
+        <li class="chat-empty">대화를 불러오고 있어요.</li>
+      </ul>
+
+      <h3 class="sec">다음 발언 받기</h3>
+      <p class="hint" style="margin-top:0">아래 프롬프트를 ChatGPT나 Claude에 붙여넣으면 회의실 형식의 JSON으로 답합니다. 받은 JSON을 체리에게 보내면 이 방에 그대로 쌓입니다.</p>
+      <div class="promptbar">
+        <button type="button" class="copybtn main" data-copy="meetingPrompt">회의용 프롬프트 복사</button>
+        <span class="promptnote">지금 주제와 대화 전체가 자동으로 담깁니다</span>
+      </div>
+      <details class="promptfold">
+        <summary>프롬프트 미리보기</summary>
+        <pre class="code" id="meetingPrompt">불러오는 중…</pre>
+      </details>
+
+      <div class="urlbox" style="margin-top:12px">
+        <code id="meetingUrl">https://emma910121-commits.github.io/Cherry-office/meeting.json</code>
+        <button type="button" class="copybtn" data-copy="meetingUrl">복사</button>
+      </div>
+      <p class="hint">이 방은 <code>meeting.json</code> 한 파일로 움직입니다 — <b>주제</b>·<b>대화</b>·<b>요약</b>만 고치면 바로 반영됩니다.</p>
     </section>
 
     <!-- 일정 -->
@@ -928,6 +1025,109 @@
     });
   });
 
+  /* ---------- meeting.json ---------- */
+  var GLYPH = {cherry:'ㅊ', chatgpt:'◍', claude:'✳'};
+  var PNAME = {cherry:'체리', chatgpt:'ChatGPT', claude:'Claude'};
+
+  var meeting = null;
+  var meetingErr = null;
+
+  function buildPrompt(m){
+    var topic = (m && m.topic) ? String(m.topic) : '(주제 없음)';
+    var list = (m && Array.isArray(m.messages)) ? m.messages : [];
+    var convo = list.length ? list.map(function(msg, i){
+      var key = String(msg.sender || '').toLowerCase();
+      var who = msg.name || PNAME[key] || key || '참석자';
+      var line = String(msg.text == null ? '' : msg.text).replace(/\s*\n\s*/g, ' / ');
+      return (i + 1) + '. ' + who + (msg.at ? ' (' + msg.at + ')' : '') + '\n   ' + line;
+    }).join('\n') : '(아직 발언 없음)';
+
+    return [
+      "너는 내 '통합 AI 비서실' 아이디어 회의실의 참석자야.",
+      '회의 주제: ' + topic,
+      '',
+      '[지금까지의 대화]',
+      convo,
+      '',
+      '[네가 할 일]',
+      '위 대화를 읽고 이 회의에 한 번만 발언해.',
+      '1. 체리가 던진 질문에 구체적으로 답하고, 바로 할 일을 순서대로 적어.',
+      '2. 앞선 발언과 다르게 보는 부분이 있으면, 왜 다른지 한 줄로 밝혀.',
+      '3. 숫자·근거 없이 단정하지 말고, 모르는 것은 모른다고 써.',
+      '4. 빈말·과장·이모지는 쓰지 마. 한국어 300~600자.',
+      '5. 전화번호, 주소, 고객 이름, 근무처 브랜드는 쓰지 마.',
+      '',
+      '출력은 아래 JSON 객체 한 개만. 인사말이나 설명 문장, 코드블록 표시는 붙이지 마.',
+      '{"sender": "chatgpt", "text": "여기에 발언"}',
+      'ChatGPT로 답하면 sender는 "chatgpt", Claude로 답하면 "claude"로 써.',
+      'text 안의 줄바꿈은 \\n 으로 써.',
+      '',
+      '이 JSON을 체리에게 그대로 보내면 회의실에 한 발언으로 추가돼.'
+    ].join('\n');
+  }
+
+  function renderMeeting(){
+    var chatBox = document.getElementById('meetingChat');
+    var topicEl = document.getElementById('meetingTopic');
+    var sumEl = document.getElementById('meetingSummary');
+    var updEl = document.getElementById('meetingUpdated');
+    var promptEl = document.getElementById('meetingPrompt');
+    if (!chatBox) return;
+
+    var m = meeting || {};
+    var list = Array.isArray(m.messages) ? m.messages : [];
+
+    if (topicEl){
+      topicEl.textContent = m.topic || (meetingErr ? 'meeting.json을 불러오지 못했어요' : '아직 주제가 없어요');
+    }
+    if (sumEl){
+      sumEl.textContent = m.summary || (meetingErr ? '파일 주소를 확인해 주세요' : '요약 없음');
+    }
+    if (updEl){
+      updEl.textContent = m.updated_at ? '업데이트 ' + relTime(m.updated_at) : (list.length ? '' : '—');
+    }
+
+    if (!list.length){
+      chatBox.innerHTML = '<li class="chat-empty">' + (meetingErr
+        ? 'meeting.json을 불러오지 못했어요 (' + esc(meetingErr.message || '오류') + ')'
+        : '아직 발언이 없어요 — 체리가 첫 발제를 올리면 여기서 시작됩니다.') + '</li>';
+    } else {
+      chatBox.innerHTML = list.map(function(msg){
+        var key = String(msg.sender || '').toLowerCase();
+        var known = ORDER.indexOf(key) >= 0;
+        var who = msg.name || (known ? PNAME[key] : (key || '참석자'));
+        var a = known ? key : 'guest';
+        return '<li class="msg" data-a="' + a + '">' +
+          '<span class="av" data-a="' + a + '" aria-hidden="true">' + (known ? GLYPH[key] : '·') + '</span>' +
+          '<div class="body">' +
+            '<div class="head"><b>' + esc(who) + '</b>' + (msg.at ? '<time>' + esc(msg.at) + '</time>' : '') + '</div>' +
+            '<div class="bub">' + esc(msg.text) + '</div>' +
+          '</div>' +
+        '</li>';
+      }).join('');
+    }
+
+    if (promptEl) promptEl.textContent = buildPrompt(m);
+  }
+
+  function loadMeeting(){
+    return fetch('./meeting.json?t=' + Date.now(), {cache: 'no-store'})
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(json){
+        meeting = (json && typeof json === 'object') ? json : {};
+        meetingErr = null;
+        renderMeeting();
+      })
+      .catch(function(err){
+        meetingErr = err || new Error('오류');
+        if (!meeting) meeting = {};
+        renderMeeting();
+      });
+  }
+
   /* ---------- status.json ---------- */
   function syncState(kind, msg){
     syncBox.setAttribute('data-s', kind);
@@ -952,25 +1152,32 @@
   }
 
   function load(){
-    syncState('load', 'status.json 불러오는 중…');
-    fetch('./status.json?t=' + Date.now(), {cache: 'no-store'})
+    syncState('load', 'status.json · meeting.json 불러오는 중…');
+
+    var statusErr = null;
+    var statusJob = fetch('./status.json?t=' + Date.now(), {cache: 'no-store'})
       .then(function(res){
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
       })
       .then(function(json){
         data = json && typeof json === 'object' ? json : {};
-        refreshAll();
-        var stamp = new Date().toLocaleTimeString('ko-KR', {timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', hour12:false});
-        syncState('ok', '동기화 ' + stamp + ' · status.json ' + ORDER.length + '명');
       })
       .catch(function(err){
-        if (!data){
-          data = {};
-          refreshAll();
-        }
-        syncState('err', 'status.json을 불러오지 못했어요 (' + (err && err.message ? err.message : '오류') + ') — 파일 주소를 확인해 주세요.');
+        statusErr = err || new Error('오류');
+        if (!data) data = {};
       });
+
+    Promise.all([statusJob, loadMeeting()]).then(function(){
+      refreshAll();
+      if (statusErr){
+        syncState('err', 'status.json을 불러오지 못했어요 (' + (statusErr.message || '오류') + ') — 파일 주소를 확인해 주세요.');
+        return;
+      }
+      var stamp = new Date().toLocaleTimeString('ko-KR', {timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', hour12:false});
+      var n = (meeting && Array.isArray(meeting.messages)) ? meeting.messages.length : 0;
+      syncState('ok', '동기화 ' + stamp + ' · 비서 ' + ORDER.length + '명 · 회의 발언 ' + n + '개');
+    });
   }
 
   function refreshAll(){
@@ -978,16 +1185,22 @@
     renderCards();
     setBubble();
     renderSchema();
+    renderMeeting();
     updateRelative();
   }
 
   function updateRelative(){
-    if (!data) return;
-    ORDER.forEach(function(key){
-      var a = agent(key);
-      var card = cardsBox.querySelector('.ai-card[data-agent="' + key + '"] .upd');
-      if (card) card.textContent = a.updated_at ? '업데이트 ' + relTime(a.updated_at) : '업데이트 기록 없음';
-    });
+    if (data){
+      ORDER.forEach(function(key){
+        var a = agent(key);
+        var card = cardsBox.querySelector('.ai-card[data-agent="' + key + '"] .upd');
+        if (card) card.textContent = a.updated_at ? '업데이트 ' + relTime(a.updated_at) : '업데이트 기록 없음';
+      });
+    }
+    if (meeting && meeting.updated_at){
+      var mu = document.getElementById('meetingUpdated');
+      if (mu) mu.textContent = '업데이트 ' + relTime(meeting.updated_at);
+    }
   }
 
   var refreshBtn = document.getElementById('refreshBtn');
