@@ -770,7 +770,6 @@
 (function(){
   "use strict";
 
-  var STATUS_URL = './status.json';
   var ORDER = ['cherry', 'chatgpt', 'claude'];
   var LABEL = {working:'작업 중', idle:'대기 중', waiting:'확인 대기'};
   var FALLBACK = {
@@ -964,8 +963,7 @@
 
   function load(){
     syncState('load', 'status.json 불러오는 중…');
-    var url = STATUS_URL + '?t=' + Date.now();
-    fetch(url, {cache: 'no-store'})
+    fetch('./status.json?t=' + Date.now(), {cache: 'no-store'})
       .then(function(res){
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.json();
