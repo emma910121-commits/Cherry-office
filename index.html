@@ -240,7 +240,10 @@
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
     padding:5px 2px;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
   }
-  .roomtab .ico{font-size:16px;line-height:1}
+  .roomtab .ico{
+    font-size:15px;line-height:1;height:19px;display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+  }
   .roomtab .nm{font-size:10.5px;letter-spacing:-.2px;white-space:nowrap}
   .roomtab:active{transform:scale(.97)}
   .roomtab[aria-selected="true"]{background:#FFF7F6;border-color:var(--pink-deep);box-shadow:0 6px 14px rgba(226,163,163,.22)}
@@ -412,7 +415,7 @@
     .bigclock b{font-size:33px}
     .roomtab{height:60px}
     .roomtab .nm{font-size:11.5px}
-    .roomtab .ico{font-size:18px}
+    .roomtab .ico{font-size:17px;height:21px}
   }
   @media (prefers-reduced-motion:reduce){
     .char,.char .eye,.bubble{animation:none;transition:none}
@@ -1244,6 +1247,15 @@
       if (next !== null){ e.preventDefault(); selectRoom(next, false); roomTabs[next].focus(); }
     });
   });
+
+  /* #meeting 같은 해시로 바로 그 방을 열기 */
+  (function(){
+    var want = String(location.hash || '').replace(/^#/, '');
+    if (!want) return;
+    for (var i = 0; i < roomTabs.length; i++){
+      if (roomTabs[i].getAttribute('data-room') === want){ selectRoom(i, false); break; }
+    }
+  })();
 
   /* ---------- 복사 ---------- */
   function copyText(text){
