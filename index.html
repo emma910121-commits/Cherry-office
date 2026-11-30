@@ -233,6 +233,7 @@
 
   /* ---------- room tabs ---------- */
   .rooms{display:flex;gap:7px;margin-top:16px}
+  @media (max-width:520px){.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}}
   .roomtab{
     flex:1 1 0;min-width:0;height:54px;border-radius:14px;cursor:pointer;
     background:rgba(255,255,255,.9);border:1px solid var(--line);
@@ -312,7 +313,55 @@
   .milestones small{display:block;font-size:10.5px;color:var(--espresso-soft);margin-top:1px}
   .empty-note{margin-top:14px;font-size:10.5px;color:var(--espresso-soft);text-align:center;padding:10px;border-radius:12px;background:var(--cream);border:1px dashed #E5DACA}
 
-  /* meeting room */
+  /* dashboard tab */
+  .dash-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+  @media (max-width:520px){.dash-stats{grid-template-columns:repeat(2,1fr)}}
+  .dash-stat{
+    background:var(--cream);border:1px solid var(--line);border-radius:13px;padding:9px 11px;
+    cursor:pointer;transition:transform .12s;
+  }
+  .dash-stat:active{transform:scale(.98)}
+  .dash-stat .k{display:block;font-size:10px;color:var(--espresso-soft)}
+  .dash-stat .v{display:block;font-size:18px;font-weight:800;margin-top:1px}
+  .dash-controls{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .dash-search-row{display:flex;gap:7px;align-items:center}
+  .dash-search{
+    flex:1 1 auto;min-width:0;font:inherit;font-size:12.5px;padding:8px 11px;
+    border-radius:11px;border:1px solid var(--line);background:var(--cream);color:var(--espresso);outline:none;
+  }
+  .dash-search:focus{border-color:var(--pink-deep);background:#fff}
+  .dash-sel{
+    font:inherit;font-size:11.5px;padding:8px 9px;border-radius:11px;
+    border:1px solid var(--line);background:var(--cream);color:var(--espresso);cursor:pointer;
+  }
+  .dash-list{display:grid;gap:9px}
+  .dash-item{
+    background:#FFFDF9;border:1px solid var(--line);border-radius:15px;padding:11px 13px;
+    transition:opacity .15s;
+  }
+  .dash-item.checked{opacity:.6;background:var(--cream)}
+  .dash-head{display:flex;align-items:flex-start;gap:9px}
+  .dash-chk{
+    width:19px;height:19px;flex:0 0 19px;margin-top:2px;border-radius:6px;
+    border:1.5px solid #CBBFB1;background:#fff;cursor:pointer;display:grid;place-items:center;
+    font-size:11px;color:#fff;padding:0;
+  }
+  .dash-item.checked .dash-chk{background:var(--sage);border-color:var(--sage)}
+  .dash-main{flex:1 1 auto;min-width:0;cursor:pointer}
+  .dash-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:4px}
+  .dash-badge{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .db-cat{background:var(--cream-deep);color:var(--espresso)}
+  .db-auto{background:var(--sage-soft);color:#55663E}
+  .db-wait{background:#FDF3DF;color:#8F6419}
+  .db-prog{background:#EAF2FA;color:#365C87}
+  .db-done{background:var(--pink-soft);color:#A95A5A}
+  .dash-title{font-size:13.5px;font-weight:700;margin:0;letter-spacing:-.2px}
+  .dash-item.checked .dash-title{text-decoration:line-through}
+  .dash-sum{font-size:12px;color:var(--espresso-soft);margin:3px 0 0;line-height:1.5}
+  .dash-meta{display:flex;gap:10px;font-size:10.5px;color:var(--espresso-soft);margin-top:5px}
+  .dash-detail{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:11.5px;line-height:1.58}
+  .dash-item.open .dash-detail{display:block}
+
   .meeting-top{border-radius:16px;padding:14px 15px 13px;background:linear-gradient(140deg,#FFF7F6,#FDFBF7);border:1px solid #F3E1E1}
   .meeting-top .lbl{display:block;font-size:9.5px;letter-spacing:.14em;color:#B47272;margin-bottom:3px;font-weight:700}
   .meeting-top .tp{font-size:15px;font-weight:700;letter-spacing:-.3px;line-height:1.42;margin:0 0 9px}
@@ -623,6 +672,9 @@
     <button class="roomtab" role="tab" aria-selected="false" aria-controls="room-meeting" data-room="meeting">
       <span class="ico" aria-hidden="true">💬</span><span class="nm">회의실</span>
     </button>
+    <button class="roomtab" role="tab" aria-selected="false" aria-controls="room-dashboard" data-room="dashboard">
+      <span class="ico" aria-hidden="true">📋</span><span class="nm">챙김판</span>
+    </button>
     <button class="roomtab" role="tab" aria-selected="false" aria-controls="room-schedule" data-room="schedule">
       <span class="ico" aria-hidden="true">📅</span><span class="nm">일정</span>
     </button>
@@ -755,6 +807,44 @@
           <button type="button" class="copybtn" data-copy="meetingUrl">복사</button>
         </div>
       </details>
+    </section>
+
+    <!-- 챙김판 -->
+    <section class="panel" id="room-dashboard" role="tabpanel" aria-label="체리 챙김판">
+      <h2>📋 체리 챙김판</h2>
+      <p class="lead">아침(08:30)·저녁(21:15) 자동 갱신 · 민감 정보 제외 요약</p>
+
+      <div class="dash-stats">
+        <div class="dash-stat" data-dash-st="all"><span class="k">전체</span><span class="v" id="dStTotal">0</span></div>
+        <div class="dash-stat" data-dash-st="wait"><span class="k">확인 대기</span><span class="v" id="dStWait" style="color:#8F6419">0</span></div>
+        <div class="dash-stat" data-dash-st="auto"><span class="k">자동 루틴</span><span class="v" id="dStAuto" style="color:#55663E">0</span></div>
+        <div class="dash-stat" data-dash-st="done"><span class="k">체크 완료</span><span class="v" id="dStDone" style="color:#A95A5A">0</span></div>
+      </div>
+
+      <div class="dash-controls">
+        <div class="dash-search-row">
+          <input type="search" id="dashQuery" class="dash-search" placeholder="키워드 검색 (예: 레뷰, 포인트, 창업)">
+          <select id="dashStatus" class="dash-sel" aria-label="상태 필터">
+            <option value="all">상태 전체</option>
+            <option value="wait">확인 대기</option>
+            <option value="prog">진행 중</option>
+            <option value="auto">자동 루틴</option>
+            <option value="done">완료</option>
+          </select>
+        </div>
+        <div class="mt-filters" id="dashCats">
+          <button type="button" class="mt-chip" data-dcat="all" aria-pressed="true">전체</button>
+          <button type="button" class="mt-chip" data-dcat="체험단·SNS" aria-pressed="false">체험단·SNS</button>
+          <button type="button" class="mt-chip" data-dcat="포인트·혜택" aria-pressed="false">포인트·혜택</button>
+          <button type="button" class="mt-chip" data-dcat="루틴·일정" aria-pressed="false">루틴·일정</button>
+          <button type="button" class="mt-chip" data-dcat="창업·커리어" aria-pressed="false">창업·커리어</button>
+        </div>
+      </div>
+
+      <div class="dash-list" id="dashList">
+        <div class="chat-empty">챙김 목록을 불러오고 있어요.</div>
+      </div>
+      <p class="hint" id="dashUpdated" style="margin-top:10px">업데이트 확인 중…</p>
     </section>
 
     <!-- 일정 -->
@@ -1292,7 +1382,142 @@
         if (!data) data = {};
       });
 
-    Promise.all([statusJob, loadMeeting()]).then(function(){
+  /* ---------- dashboard.json ---------- */
+  var dashData = null;
+  var dashErr = null;
+  var dashCat = 'all';
+  var dashOpen = {};
+  var DASH_LS = 'cherry_office_dash_chk_v1';
+  var dashChk = {};
+  try { dashChk = JSON.parse(localStorage.getItem(DASH_LS) || '{}'); } catch(e){ dashChk = {}; }
+
+  function loadDashboard(){
+    return fetch('./dashboard.json?t=' + Date.now(), {cache: 'no-store'})
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(json){
+        dashData = (json && typeof json === 'object') ? json : {};
+        dashErr = null;
+      })
+      .catch(function(err){
+        dashErr = err || new Error('오류');
+        if (!dashData) dashData = {};
+      });
+  }
+
+  function renderDashboard(){
+    var listEl = document.getElementById('dashList');
+    var updEl = document.getElementById('dashUpdated');
+    var qEl = document.getElementById('dashQuery');
+    var sEl = document.getElementById('dashStatus');
+    if (!listEl) return;
+
+    var items = (dashData && Array.isArray(dashData.items)) ? dashData.items : [];
+    var kw = qEl ? String(qEl.value || '').trim().toLowerCase() : '';
+    var st = sEl ? sEl.value : 'all';
+
+    var tEl = document.getElementById('dStTotal');
+    var wEl = document.getElementById('dStWait');
+    var aEl = document.getElementById('dStAuto');
+    var dEl = document.getElementById('dStDone');
+    if (tEl) tEl.textContent = items.length;
+    if (wEl) wEl.textContent = items.filter(function(i){ return i.status === 'wait' && !dashChk[i.id]; }).length;
+    if (aEl) aEl.textContent = items.filter(function(i){ return i.status === 'auto'; }).length;
+    if (dEl) dEl.textContent = items.filter(function(i){ return !!dashChk[i.id] || i.status === 'done'; }).length;
+
+    if (updEl){
+      updEl.textContent = (dashData && dashData.updated_at)
+        ? '최근 갱신: ' + relTime(dashData.updated_at)
+        : (dashErr ? 'dashboard.json을 불러오지 못했어요' : '—');
+    }
+
+    var filtered = items.filter(function(it){
+      if (dashCat !== 'all' && it.cat !== dashCat) return false;
+      if (st === 'done'){
+        if (!dashChk[it.id] && it.status !== 'done') return false;
+      } else if (st !== 'all' && it.status !== st) return false;
+      if (kw){
+        var hay = (it.title + ' ' + it.summary + ' ' + it.detail + ' ' + it.cat + ' ' + it.when).toLowerCase();
+        if (hay.indexOf(kw) < 0) return false;
+      }
+      return true;
+    });
+
+    if (!filtered.length){
+      listEl.innerHTML = '<div class="chat-empty">' + (dashErr ? 'dashboard.json 오류' : '조건에 맞는 항목이 없어요.') + '</div>';
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(function(it){
+      var isDone = !!dashChk[it.id];
+      var isOpen = !!dashOpen[it.id];
+      var sCls = it.status === 'wait' ? 'db-wait' : (it.status === 'auto' ? 'db-auto' : (it.status === 'done' ? 'db-done' : 'db-prog'));
+      return '<article class="dash-item' + (isDone ? ' checked' : '') + (isOpen ? ' open' : '') + '" data-did="' + esc(it.id) + '">' +
+        '<div class="dash-head">' +
+          '<button type="button" class="dash-chk" aria-label="완료 체크">' + (isDone ? '✓' : '') + '</button>' +
+          '<div class="dash-main">' +
+            '<div class="dash-badges"><span class="dash-badge db-cat">' + esc(it.cat) + '</span><span class="dash-badge ' + sCls + '">' + esc(it.statusLabel) + '</span></div>' +
+            '<h3 class="dash-title">' + esc(it.title) + '</h3>' +
+            '<p class="dash-sum">' + esc(it.summary) + '</p>' +
+            '<div class="dash-meta"><span>🕒 ' + esc(it.when) + '</span><span>' + (isOpen ? '접기 ▲' : '자세히 ▼') + '</span></div>' +
+            '<div class="dash-detail">' + esc(it.detail) + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+
+    listEl.querySelectorAll('.dash-item').forEach(function(el){
+      var id = el.getAttribute('data-did');
+      var chkBtn = el.querySelector('.dash-chk');
+      var mainBox = el.querySelector('.dash-main');
+      if (chkBtn){
+        chkBtn.addEventListener('click', function(e){
+          e.stopPropagation();
+          dashChk[id] = !dashChk[id];
+          try { localStorage.setItem(DASH_LS, JSON.stringify(dashChk)); } catch(err){}
+          renderDashboard();
+        });
+      }
+      if (mainBox){
+        mainBox.addEventListener('click', function(){
+          dashOpen[id] = !dashOpen[id];
+          renderDashboard();
+        });
+      }
+    });
+  }
+
+  (function initDashControls(){
+    var catBox = document.getElementById('dashCats');
+    if (catBox){
+      catBox.querySelectorAll('.mt-chip').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          dashCat = btn.getAttribute('data-dcat') || 'all';
+          catBox.querySelectorAll('.mt-chip').forEach(function(b){
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+          renderDashboard();
+        });
+      });
+    }
+    document.querySelectorAll('.dash-stat').forEach(function(stCard){
+      stCard.addEventListener('click', function(){
+        var sEl = document.getElementById('dashStatus');
+        if (sEl){
+          sEl.value = stCard.getAttribute('data-dash-st') || 'all';
+          renderDashboard();
+        }
+      });
+    });
+    var qEl = document.getElementById('dashQuery');
+    var sEl = document.getElementById('dashStatus');
+    if (qEl) qEl.addEventListener('input', renderDashboard);
+    if (sEl) sEl.addEventListener('change', renderDashboard);
+  })();
+
+    Promise.all([statusJob, loadMeeting(), loadDashboard()]).then(function(){
       refreshAll();
       if (statusErr){
         syncState('err', 'status.json을 불러오지 못했어요 (' + (statusErr.message || '오류') + ') — 파일 주소를 확인해 주세요.');
@@ -1310,6 +1535,7 @@
     setBubble();
     renderSchema();
     renderMeeting();
+    renderDashboard();
     updateRelative();
   }
 
