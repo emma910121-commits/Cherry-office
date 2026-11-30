@@ -3,17 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>체리 개인 비서실</title>
-<meta name="description" content="체리의 개인 비서실 — 루틴, 일정, 콘텐츠 채널, 기록을 한 화면에서.">
+<title>통합 AI 비서실</title>
+<meta name="description" content="체리·ChatGPT·Claude가 한 방에서 일하는 통합 AI 비서실 — status.json 하나로 갱신되는 현황판.">
 <meta name="theme-color" content="#FAF7F2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="체리 비서실">
+<meta name="apple-mobile-web-app-title" content="AI 비서실">
 <meta name="format-detection" content="telephone=no">
-<meta property="og:title" content="체리 개인 비서실">
-<meta property="og:description" content="루틴, 일정, 콘텐츠 채널, 기록을 한 화면에서.">
+<meta property="og:title" content="통합 AI 비서실">
+<meta property="og:description" content="체리·ChatGPT·Claude의 현황을 한 화면에서.">
 <meta property="og:type" content="website">
+<link rel="alternate" type="application/json" href="./status.json">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%23FAF7F2%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23EDB2B2%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M50%208v8%27%20stroke-width%3D%277%27%2F%3E%3Cpath%20d%3D%27M34%2027h32%27%20stroke-width%3D%2711%27%2F%3E%3Cpath%20d%3D%27M50%2036L22%2086%27%20stroke-width%3D%2712%27%2F%3E%3Cpath%20d%3D%27M50%2036l28%2050%27%20stroke-width%3D%2712%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2760%27%20r%3D%273.8%27%20fill%3D%27%234A3B3B%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2760%27%20r%3D%273.8%27%20fill%3D%27%234A3B3B%27%2F%3E%3C%2Fsvg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Crect%20width%3D%27100%27%20height%3D%27100%27%20rx%3D%2722%27%20fill%3D%27%23FAF7F2%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23EDB2B2%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M50%208v8%27%20stroke-width%3D%277%27%2F%3E%3Cpath%20d%3D%27M34%2027h32%27%20stroke-width%3D%2711%27%2F%3E%3Cpath%20d%3D%27M50%2036L22%2086%27%20stroke-width%3D%2712%27%2F%3E%3Cpath%20d%3D%27M50%2036l28%2050%27%20stroke-width%3D%2712%27%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D%2745%27%20cy%3D%2760%27%20r%3D%273.8%27%20fill%3D%27%234A3B3B%27%2F%3E%3Ccircle%20cx%3D%2755%27%20cy%3D%2760%27%20r%3D%273.8%27%20fill%3D%27%234A3B3B%27%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -25,12 +26,17 @@
     --pink-deep:#E2A3A3;
     --sage:#A3B18A;
     --sage-soft:#EDF1E5;
+    --teal:#10A37F;
+    --teal-soft:#E3F3EE;
+    --clay:#D97757;
+    --clay-soft:#FBE9E1;
     --espresso:#4A3B3B;
     --espresso-soft:#7A6A66;
     --line:#E8DFD3;
     --card:#FFFFFF;
     --radius:20px;
     --shadow:0 10px 26px rgba(74,59,59,.07);
+    --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -42,7 +48,7 @@
     -webkit-font-smoothing:antialiased;
     padding:env(safe-area-inset-top) 0 calc(20px + env(safe-area-inset-bottom));
   }
-  .app{max-width:760px;margin:0 auto;padding:18px 16px 8px}
+  .app{max-width:820px;margin:0 auto;padding:18px 16px 8px}
 
   /* ---------- header ---------- */
   .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
@@ -54,20 +60,18 @@
     border:1px solid #F3D6D6;
   }
   h1{font-size:18px;line-height:1.25;margin:0;letter-spacing:-.2px}
-  .brand p{margin:2px 0 0;font-size:11px;color:var(--espresso-soft);letter-spacing:.02em}
-  .clock{
-    text-align:right;flex:0 0 auto;
-    font-variant-numeric:tabular-nums;
-  }
+  .brand p{margin:2px 0 0;font-size:10.5px;color:var(--espresso-soft);letter-spacing:.01em}
+  .clock{text-align:right;flex:0 0 auto;font-variant-numeric:tabular-nums}
   .clock b{display:block;font-size:17px;font-weight:600;letter-spacing:-.3px}
   .clock span{display:block;font-size:10.5px;color:var(--espresso-soft)}
   .clock .kst{font-size:9.5px;letter-spacing:.08em;color:var(--sage);margin-top:1px}
 
   /* ---------- stage ---------- */
   .stage{
-    position:relative;height:344px;border-radius:26px;overflow:hidden;
+    position:relative;height:376px;border-radius:26px;overflow:hidden;
     background:
-      radial-gradient(120px 120px at 86% 14%, rgba(244,194,194,.45), rgba(244,194,194,0) 70%),
+      radial-gradient(120px 120px at 86% 12%, rgba(244,194,194,.42), rgba(244,194,194,0) 70%),
+      radial-gradient(150px 150px at 10% 8%, rgba(163,177,138,.18), rgba(163,177,138,0) 70%),
       linear-gradient(180deg,#FDFBF7 0%,#F8F2E8 62%,#F3EBDD 100%);
     border:1px solid var(--line);
     box-shadow:var(--shadow);
@@ -78,89 +82,180 @@
     background:linear-gradient(180deg,#EAF0F6,#DCE8F0);
     border:3px solid #EFE4D4;
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);
+    z-index:1;
   }
   .win::before,.win::after{content:"";position:absolute;background:#EFE4D4}
   .win::before{left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px}
   .win::after{top:50%;left:0;right:0;height:3px;margin-top:-1.5px}
-  .shelf{
-    position:absolute;top:24px;left:20px;display:flex;gap:5px;align-items:flex-end;height:34px;
-  }
+  .shelf{position:absolute;top:24px;left:20px;display:flex;gap:5px;align-items:flex-end;height:34px;z-index:1}
   .shelf i{display:block;width:7px;border-radius:3px 3px 2px 2px;background:var(--sage);opacity:.55}
   .shelf i:nth-child(2){height:26px;background:var(--pink-deep)}
   .shelf i:nth-child(3){height:20px;background:#D9CBB8}
   .shelf i:nth-child(4){height:29px;background:var(--sage)}
   .shelf i:nth-child(5){height:16px;background:#D9CBB8}
-
   .floor{
-    position:absolute;left:0;right:0;bottom:0;height:104px;
+    position:absolute;left:0;right:0;bottom:0;height:104px;z-index:1;
     background:linear-gradient(180deg,#F0E6D6,#E9DDC9);
     border-top:1px solid #E3D6C2;
   }
 
-  /* character */
-  .cherry{
-    position:absolute;bottom:100px;left:50%;width:120px;
-    transform:translateX(-50%);
-    transition:left .78s cubic-bezier(.34,1.16,.36,1);
-    display:flex;justify-content:center;
-    will-change:left;
+  /* three desks */
+  .desks{
+    position:absolute;left:8px;right:8px;bottom:8px;z-index:3;
+    display:flex;align-items:flex-end;justify-content:center;gap:2px;
   }
+  .st{
+    flex:1 1 0;min-width:0;max-width:150px;
+    background:none;border:0;padding:0;margin:0;cursor:pointer;
+    font-family:inherit;color:inherit;
+    display:flex;flex-direction:column;align-items:center;
+    transition:transform .18s;
+  }
+  .st:active{transform:translateY(1px)}
+  .st:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:14px}
+  .fig{display:flex;justify-content:center;width:100%;margin-bottom:-7px;position:relative;z-index:1;pointer-events:none}
   .char{
-    width:118px;height:118px;display:block;
+    width:84px;height:84px;display:block;overflow:visible;
     transform-origin:50% 100%;
-    animation:breathe 4.4s ease-in-out infinite;
-    filter:drop-shadow(0 6px 8px rgba(74,59,59,.10));
+    animation:breathe 4.6s ease-in-out infinite;
+    filter:drop-shadow(0 5px 6px rgba(74,59,59,.10));
   }
+  .st:nth-child(2) .char{animation-delay:.7s}
+  .st:nth-child(3) .char{animation-delay:1.4s}
   @keyframes breathe{
     0%,100%{transform:translateY(0) scale(1)}
-    50%{transform:translateY(-4px) scale(1.018)}
+    50%{transform:translateY(-4px) scale(1.016)}
   }
   .char .eye{transform-box:fill-box;transform-origin:center;animation:blink 5.6s infinite}
   .char .eye.b{animation-delay:.14s}
-  @keyframes blink{
-    0%,92%,100%{transform:scaleY(1)}
-    95%,97%{transform:scaleY(.1)}
+  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.1)}}
+
+  .desk{
+    display:block;position:relative;width:100%;height:29px;z-index:2;
+    border-radius:9px 9px 5px 5px;
+    background:linear-gradient(180deg,#F4E7D2,#E5D1B2);
+    border:1px solid #DCC8A9;
+    box-shadow:0 3px 0 #D9C4A4,0 10px 16px rgba(74,59,59,.08);
   }
+  .desk::after{content:"";position:absolute;left:9%;right:9%;bottom:-4px;height:4px;border-radius:0 0 3px 3px;background:#D5BE9C;opacity:.6}
+  .mon{
+    position:absolute;right:7px;top:-20px;width:24px;height:16px;border-radius:3px;
+    background:linear-gradient(180deg,#EAF1F7,#DCE8F0);border:2px solid #F3E9DA;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.85);
+  }
+  .mon::after{content:"";position:absolute;left:50%;top:100%;width:8px;height:3px;margin-left:-4px;background:#E4D3B9;border-radius:0 0 2px 2px}
+  .mug{
+    position:absolute;left:8px;top:-9px;width:11px;height:9px;border-radius:2px 2px 3px 3px;
+    background:#FDF6EC;border:1.5px solid #E5D3B8;
+  }
+  .mug::after{content:"";position:absolute;right:-4px;top:1px;width:4px;height:5px;border:1.5px solid #E5D3B8;border-left:0;border-radius:0 3px 3px 0}
+
+  .plate{
+    width:calc(100% - 8px);margin-top:4px;z-index:2;
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:4px 2px 5px;border-radius:9px;
+    background:rgba(255,255,255,.74);border:1px solid #EFE4D4;
+    transition:background .18s,border-color .18s,box-shadow .18s;
+  }
+  .plate .nm{font-size:10.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .st[aria-pressed="true"] .plate{background:#fff;border-color:var(--pink-deep);box-shadow:0 4px 12px rgba(226,163,163,.24)}
+  .pill{
+    display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+    font-size:8.5px;letter-spacing:.01em;padding:1.5px 6px;border-radius:999px;
+    background:var(--sage-soft);color:#6E7C55;border:1px solid #E1E7D5;
+  }
+  .pill i{width:4px;height:4px;border-radius:50%;background:currentColor;display:block;flex:0 0 4px}
+  .pill[data-s="working"]{background:var(--pink-soft);color:#B47272;border-color:#F5DADA}
+  .pill[data-s="working"] i{animation:pulse 1.7s ease-in-out infinite}
+  .pill[data-s="waiting"]{background:#FBF0DC;color:#A9803C;border-color:#F0E0C2}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
   .bubble{
-    position:absolute;bottom:calc(100% - 6px);left:50%;
-    transform:translateX(calc(-50% + var(--shift,0px)));
-    width:max-content;max-width:min(236px,74vw);
+    position:absolute;z-index:4;left:50%;bottom:168px;
+    transform:translateX(-50%);
+    width:max-content;max-width:min(238px,70vw);
     background:var(--card);border:1px solid var(--line);border-radius:16px;
     padding:9px 12px;font-size:12.5px;line-height:1.5;color:var(--espresso);
-    box-shadow:0 8px 20px rgba(74,59,59,.08);
-    transition:transform .78s cubic-bezier(.34,1.16,.36,1),opacity .3s;
+    box-shadow:0 8px 20px rgba(74,59,59,.09);
+    transition:left .5s cubic-bezier(.34,1.16,.36,1),bottom .5s cubic-bezier(.34,1.16,.36,1);
   }
   .bubble::after{
     content:"";position:absolute;left:50%;bottom:-6px;width:11px;height:11px;
-    margin-left:calc(-5.5px + var(--shift-i,0px));
+    margin-left:calc(-5.5px + var(--shift,0px));
     background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
     transform:rotate(45deg);border-radius:0 0 3px 0;
   }
-  .bubble .who{display:block;font-size:9.5px;letter-spacing:.08em;color:var(--pink-deep);margin-bottom:1px}
+  .bubble .who{display:block;font-size:9.5px;letter-spacing:.07em;color:var(--pink-deep);margin-bottom:1px}
+  .bubble .txt{display:block}
 
-  /* doors */
-  .doors{
-    position:absolute;left:10px;right:10px;bottom:10px;
-    display:flex;gap:7px;
+  /* ---------- sync ---------- */
+  .sync{display:flex;align-items:center;gap:7px;margin:10px 2px 0;font-size:10.5px;color:var(--espresso-soft)}
+  .sync .dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:var(--sage)}
+  .sync[data-s="err"] .dot{background:#D98A6A}
+  .sync[data-s="load"] .dot{background:var(--pink-deep);animation:pulse 1.4s infinite}
+  .sync .msg{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sync button{
+    margin-left:auto;flex:0 0 auto;font:inherit;font-size:10.5px;cursor:pointer;
+    color:#6E7C55;background:#fff;border:1px solid #DDE5CE;border-radius:999px;padding:3px 9px;
   }
-  .door{
-    flex:1 1 0;min-width:0;height:80px;border-radius:15px;cursor:pointer;
-    background:rgba(255,255,255,.86);border:1px solid var(--line);
+  .sync button:active{transform:scale(.97)}
+
+  /* ---------- agent cards ---------- */
+  .ai-cards{display:grid;gap:10px;margin-top:14px}
+  .ai-card{
+    position:relative;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:13px 14px 11px;box-shadow:var(--shadow);
+    transition:border-color .18s,box-shadow .18s;
+  }
+  .ai-card.is-focus{border-color:var(--pink-deep);box-shadow:0 10px 24px rgba(226,163,163,.18)}
+  .ai-card header{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .av{
+    width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;
+    font-size:14px;font-weight:700;border:1px solid var(--line);
+  }
+  .av[data-a="cherry"]{background:var(--pink-soft);color:#B96E6E;border-color:#F3D6D6}
+  .av[data-a="chatgpt"]{background:var(--teal-soft);color:#0B8168;border-color:#CDE7DF}
+  .av[data-a="claude"]{background:var(--clay-soft);color:#B4562F;border-color:#F1D6C9}
+  .ai-card .who{flex:1 1 auto;min-width:0}
+  .ai-card .who b{display:block;font-size:13px;letter-spacing:-.2px;line-height:1.3}
+  .ai-card .who small{display:block;font-size:10px;color:var(--espresso-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ai-card .pill{font-size:9px;padding:2.5px 7px}
+  .now{
+    margin:0 0 9px;padding:8px 10px;border-radius:11px;line-height:1.45;font-size:12px;
+    background:var(--cream);border:1px solid #F0E8DB;
+  }
+  .now .lbl{display:block;font-size:8.5px;letter-spacing:.12em;color:var(--espresso-soft);margin-bottom:1px}
+  .recent{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .recent li{display:flex;align-items:flex-start;gap:6px;font-size:11px;line-height:1.4}
+  .recent li::before{content:"✓";flex:0 0 auto;font-size:9px;color:var(--sage);line-height:1.75}
+  .recent .tx{flex:1 1 auto;min-width:0}
+  .recent .tx b{font-weight:600}
+  .recent small{display:block;color:var(--espresso-soft);font-size:10px;line-height:1.35}
+  .recent .at{flex:0 0 auto;font-size:9.5px;color:#A79A93;font-variant-numeric:tabular-nums;line-height:1.9}
+  .empty-task{font-size:10.5px;color:var(--espresso-soft);margin:0 0 2px;padding:4px 0}
+  .cardfoot{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:10px;padding-top:8px;border-top:1px solid #F1E9DD;
+    font-size:9.5px;color:#A79A93;letter-spacing:.01em;
+  }
+  .cardfoot .file{font-family:var(--mono);font-size:9px}
+
+  /* ---------- room tabs ---------- */
+  .rooms{display:flex;gap:7px;margin-top:16px}
+  .roomtab{
+    flex:1 1 0;min-width:0;height:54px;border-radius:14px;cursor:pointer;
+    background:rgba(255,255,255,.9);border:1px solid var(--line);
     color:var(--espresso);font-family:inherit;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-    padding:6px 2px;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    padding:5px 2px;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
   }
-  .door .ico{font-size:17px;line-height:1}
-  .door .nm{font-size:10.5px;letter-spacing:-.2px;white-space:nowrap}
-  .door:active{transform:scale(.97)}
-  .door[aria-selected="true"]{
-    background:#FFF7F6;border-color:var(--pink-deep);
-    box-shadow:0 6px 14px rgba(226,163,163,.22);
-  }
-  .door:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+  .roomtab .ico{font-size:16px;line-height:1}
+  .roomtab .nm{font-size:10.5px;letter-spacing:-.2px;white-space:nowrap}
+  .roomtab:active{transform:scale(.97)}
+  .roomtab[aria-selected="true"]{background:#FFF7F6;border-color:var(--pink-deep);box-shadow:0 6px 14px rgba(226,163,163,.22)}
+  .roomtab:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
 
-  /* ---------- panel ---------- */
+  /* ---------- panels ---------- */
   .panel-wrap{margin-top:14px;position:relative}
   .panel{
     display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
@@ -171,50 +266,18 @@
   .panel h2{font-size:15.5px;margin:0 0 2px;letter-spacing:-.3px}
   .panel .lead{margin:0 0 14px;font-size:11.5px;color:var(--espresso-soft)}
 
-  /* task list */
-  .tasks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .tasks li{
-    display:flex;align-items:center;gap:10px;
-    padding:10px 12px;border-radius:13px;background:var(--cream);border:1px solid #F0E8DB;
-  }
-  .tasks .dot{width:7px;height:7px;border-radius:50%;flex:0 0 7px;background:var(--sage)}
-  .tasks li.run .dot{background:var(--pink-deep);box-shadow:0 0 0 3px rgba(244,194,194,.35)}
-  .tasks .txt{min-width:0;flex:1}
-  .tasks b{display:block;font-size:12.5px;font-weight:600}
-  .tasks small{display:block;font-size:10.5px;color:var(--espresso-soft);margin-top:1px}
-  .tag{
-    flex:0 0 auto;font-size:9.5px;letter-spacing:.03em;padding:3px 7px;border-radius:999px;
-    background:var(--sage-soft);color:#6E7C55;border:1px solid #E1E7D5;
-  }
-  .tag.now{background:var(--pink-soft);color:#B47272;border-color:#F5DADA}
-
   /* clock board + countdown */
-  .board{
-    display:grid;gap:10px;grid-template-columns:1fr;
-    margin-bottom:14px;
-  }
-  .bigclock{
-    border-radius:16px;padding:14px 16px;
-    background:linear-gradient(140deg,#FFF7F6,#FDFBF7);
-    border:1px solid #F3E1E1;
-  }
-  .bigclock b{
-    display:block;font-size:29px;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.15;
-  }
+  .board{display:grid;gap:10px;grid-template-columns:1fr;margin-bottom:14px}
+  .bigclock{border-radius:16px;padding:14px 16px;background:linear-gradient(140deg,#FFF7F6,#FDFBF7);border:1px solid #F3E1E1}
+  .bigclock b{display:block;font-size:29px;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1.15}
   .bigclock span{font-size:11px;color:var(--espresso-soft)}
-  .countdown{
-    border-radius:16px;padding:13px 16px;background:var(--sage-soft);border:1px solid #E1E7D5;
-  }
+  .countdown{border-radius:16px;padding:13px 16px;background:var(--sage-soft);border:1px solid #E1E7D5}
   .countdown .lbl{font-size:10px;letter-spacing:.1em;color:#7C8A62}
   .countdown .nm{font-size:12.5px;font-weight:600;margin:1px 0 3px}
   .countdown .t{font-size:21px;font-variant-numeric:tabular-nums;letter-spacing:-.6px;font-weight:600}
   .countdown .at{font-size:10.5px;color:var(--espresso-soft)}
-
   .rows{list-style:none;margin:0;padding:0;border-top:1px solid #F1E9DD}
-  .rows li{
-    display:flex;align-items:center;justify-content:space-between;gap:10px;
-    padding:10px 2px;border-bottom:1px solid #F1E9DD;font-size:12px;
-  }
+  .rows li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid #F1E9DD;font-size:12px}
   .rows li:last-child{border-bottom:0}
   .rows .r-name{display:flex;align-items:center;gap:7px;min-width:0}
   .rows .r-when{font-size:10.5px;color:var(--espresso-soft);flex:0 0 auto}
@@ -224,95 +287,89 @@
 
   /* sns */
   .sns{display:grid;gap:9px;grid-template-columns:1fr}
-  .ch{
-    display:flex;align-items:center;gap:11px;
-    padding:11px 12px;border-radius:14px;background:var(--cream);border:1px solid #F0E8DB;
-  }
-  .ch .badge{
-    width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;
-    font-size:15px;background:#fff;border:1px solid var(--line);
-  }
+  .ch{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:14px;background:var(--cream);border:1px solid #F0E8DB}
+  .ch .badge{width:32px;height:32px;flex:0 0 32px;border-radius:10px;display:grid;place-items:center;font-size:15px;background:#fff;border:1px solid var(--line)}
   .ch .meta{min-width:0;flex:1}
   .ch .plat{font-size:9.5px;letter-spacing:.05em;color:var(--espresso-soft)}
   .ch .name{font-size:12.5px;font-weight:600;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ch .sub{font-size:10.5px;color:var(--espresso-soft);margin-top:1px}
-  .ch a.go{
-    flex:0 0 auto;font-size:11px;text-decoration:none;color:#6E7C55;
-    background:#fff;border:1px solid #DDE5CE;border-radius:999px;padding:5px 10px;
-    transition:background .18s;
-  }
+  .ch a.go{flex:0 0 auto;font-size:11px;text-decoration:none;color:#6E7C55;background:#fff;border:1px solid #DDE5CE;border-radius:999px;padding:5px 10px;transition:background .18s}
   .ch a.go:hover{background:var(--sage-soft)}
   .concept{
     display:flex;align-items:center;gap:12px;flex-wrap:wrap;
     padding:13px 15px;border-radius:16px;margin-bottom:12px;
     background:linear-gradient(135deg,#FFF6F5,#F6F8F0);border:1px solid #F0E6DA;
   }
-  .concept .cl{
-    font-size:9.5px;letter-spacing:.14em;color:#8A8F72;
-    border-right:1px solid #E6DACB;padding-right:12px;
-  }
+  .concept .cl{font-size:9.5px;letter-spacing:.14em;color:#8A8F72;border-right:1px solid #E6DACB;padding-right:12px}
   .concept .cv{font-size:14px;font-weight:700;letter-spacing:-.35px}
   .concept .cs{font-size:10.5px;color:var(--espresso-soft);width:100%;margin-top:-2px}
   .concept .cs b{font-weight:600;color:#6E7C55}
-  .ch.pending{background:repeating-linear-gradient(135deg,#FBF8F3,#FBF8F3 8px,#F7F2E9 8px,#F7F2E9 16px);border-style:dashed}
-  .ch.pending .badge{background:#FBF8F3;color:var(--espresso-soft)}
-  .ch .wait{
-    flex:0 0 auto;font-size:10px;color:var(--espresso-soft);
-    border:1px dashed #D9CDBA;border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.6);
-  }
-  h3.sec{
-    font-size:11px;letter-spacing:.09em;color:var(--espresso-soft);
-    margin:16px 0 8px;font-weight:600;
-  }
+  h3.sec{font-size:11px;letter-spacing:.09em;color:var(--espresso-soft);margin:16px 0 8px;font-weight:600}
   .notes{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-  .notes li{
-    display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:var(--espresso);
-    padding:9px 11px;border-radius:12px;background:#FFFDF9;border:1px solid #F2EADE;
-  }
-  .notes li .pt{color:var(--pink-deep);font-size:10px;line-height:1.7}
+  .notes li{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:var(--espresso);padding:9px 11px;border-radius:12px;background:#FFFDF9;border:1px solid #F2EADE}
+  .notes li .pt{color:var(--pink-deep);font-size:10px;line-height:1.7;flex:0 0 auto}
   .notes li span.t{min-width:0}
 
   /* archive */
   .milestones{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-  .milestones li{
-    display:flex;gap:11px;align-items:center;
-    padding:12px;border-radius:14px;background:linear-gradient(180deg,#FFFDF9,#FBF8F3);
-    border:1px solid #F2EADE;
-  }
-  .milestones .num{
-    width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;
-    background:var(--pink-soft);color:#B47272;font-size:12px;font-weight:700;
-  }
+  .milestones li{display:flex;gap:11px;align-items:center;padding:12px;border-radius:14px;background:linear-gradient(180deg,#FFFDF9,#FBF8F3);border:1px solid #F2EADE}
+  .milestones .num{width:30px;height:30px;flex:0 0 30px;border-radius:50%;display:grid;place-items:center;background:var(--pink-soft);color:#B47272;font-size:12px;font-weight:700}
   .milestones b{display:block;font-size:12.5px;font-weight:600}
   .milestones small{display:block;font-size:10.5px;color:var(--espresso-soft);margin-top:1px}
-  .empty-note{
-    margin-top:14px;font-size:10.5px;color:var(--espresso-soft);text-align:center;
-    padding:10px;border-radius:12px;background:var(--cream);border:1px dashed #E5DACA;
-  }
+  .empty-note{margin-top:14px;font-size:10.5px;color:var(--espresso-soft);text-align:center;padding:10px;border-radius:12px;background:var(--cream);border:1px dashed #E5DACA}
 
-  footer{
-    margin-top:16px;text-align:center;font-size:10px;color:#A79A93;letter-spacing:.02em;
-    padding-bottom:6px;
+  /* connect */
+  .urlbox{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;background:var(--cream);border:1px solid #F0E8DB;margin-bottom:4px}
+  .urlbox code{flex:1 1 auto;min-width:0;font-family:var(--mono);font-size:10.5px;color:#5F6E4A;word-break:break-all;line-height:1.45}
+  .copybtn{
+    flex:0 0 auto;font:inherit;font-size:10.5px;cursor:pointer;
+    color:#6E7C55;background:#fff;border:1px solid #DDE5CE;border-radius:999px;padding:5px 10px;
+    transition:background .18s,color .18s;
   }
+  .copybtn:active{transform:scale(.97)}
+  .copybtn.done{background:var(--sage-soft);border-color:#C9D6B4;color:#57663F}
+  pre.code{
+    margin:0;padding:12px;border-radius:13px;
+    background:#FBF8F3;border:1px solid #EFE6D8;
+    font-family:var(--mono);font-size:10.5px;line-height:1.6;
+    white-space:pre;overflow-x:auto;-webkit-overflow-scrolling:touch;color:#413534;
+  }
+  .prewrap{position:relative;margin-bottom:8px}
+  .prewrap .copybtn{position:absolute;right:8px;top:8px;background:rgba(255,255,255,.94)}
+  .steps{margin:0 0 4px;padding-left:17px;font-size:11.5px;line-height:1.65;color:var(--espresso)}
+  .steps li{margin-bottom:6px}
+  .steps b{font-weight:600}
+  .hint{font-size:10.5px;color:var(--espresso-soft);margin:6px 0 0;line-height:1.55}
+  .hint code{font-family:var(--mono);font-size:10px;background:#F4EEE4;border-radius:4px;padding:1px 4px}
+
+  footer{margin-top:16px;text-align:center;font-size:10px;color:#A79A93;letter-spacing:.02em;padding-bottom:6px}
   footer span{color:var(--pink-deep)}
 
   @media (min-width:600px){
     .app{padding-top:26px}
     h1{font-size:20px}
-    .stage{height:372px}
-    .char{width:142px;height:142px}
-    .cherry{width:140px;bottom:104px}
-    .door{height:88px}
-    .door .nm{font-size:11.5px}
-    .door .ico{font-size:19px}
+    .stage{height:424px}
+    .win{width:78px;height:62px}
+    .char{width:104px;height:104px}
+    .desk{height:34px}
+    .plate .nm{font-size:11.5px}
+    .pill{font-size:9px}
+    .ai-cards{grid-template-columns:repeat(3,1fr);align-items:stretch}
+    .ai-card{display:flex;flex-direction:column}
+    .ai-card .recent{margin-bottom:2px}
+    .ai-card .cardfoot{margin-top:auto}
     .board{grid-template-columns:1.15fr 1fr}
     .sns{grid-template-columns:1fr 1fr}
     .panel{padding:20px 20px 22px}
     .bigclock b{font-size:33px}
+    .roomtab{height:60px}
+    .roomtab .nm{font-size:11.5px}
+    .roomtab .ico{font-size:18px}
   }
   @media (prefers-reduced-motion:reduce){
-    .char,.char .eye,.bubble,.cherry{animation:none;transition:none}
+    .char,.char .eye,.bubble{animation:none;transition:none}
     .panel.is-active{animation:none}
+    .pill[data-s="working"] i,.sync[data-s="load"] .dot{animation:none}
   }
 </style>
 </head>
@@ -323,8 +380,8 @@
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">ㅊ</div>
       <div>
-        <h1>체리 개인 비서실</h1>
-        <p>Emma&rsquo;s assistant, in one room</p>
+        <h1>통합 AI 비서실</h1>
+        <p>Emma&rsquo;s AI office &middot; Cherry &middot; ChatGPT &middot; Claude</p>
       </div>
     </div>
     <div class="clock">
@@ -334,126 +391,164 @@
     </div>
   </header>
 
-  <section class="stage" id="stage" aria-label="비서실">
+  <section class="stage" id="stage" aria-label="AI 데스크 세 개">
+    <div class="wall-line" aria-hidden="true"></div>
     <div class="win" aria-hidden="true"></div>
     <div class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-
-    <div class="cherry" id="cherry">
-      <div class="bubble" id="bubble" aria-live="polite">
-        <span class="who">체리</span>
-        <span id="bubbleText">어서 오세요. 오늘도 제가 옆에 있을게요.</span>
-      </div>
-      <svg class="char" viewBox="0 0 100 100" role="img" aria-label="체리, ㅊ 모양의 분홍 캐릭터">
-        <defs>
-          <linearGradient id="pinkBody" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#F9CFCF"/>
-            <stop offset="100%" stop-color="#ECABAB"/>
-          </linearGradient>
-        </defs>
-        <g fill="none" stroke="#E5A2A2" stroke-linecap="round" opacity=".6">
-          <path d="M50 4 V10" stroke-width="7.5"/>
-          <path d="M37 22 H63" stroke-width="11"/>
-          <path d="M50 30 L21 86" stroke-width="13"/>
-          <path d="M50 30 L79 86" stroke-width="13"/>
-        </g>
-        <g fill="none" stroke="url(#pinkBody)" stroke-linecap="round">
-          <path d="M50 4 V10" stroke-width="6.5"/>
-          <path d="M37 22 H63" stroke-width="9.5"/>
-          <path d="M50 30 L21 86" stroke-width="11.5"/>
-          <path d="M50 30 L79 86" stroke-width="11.5"/>
-        </g>
-        <circle cx="37.4" cy="62" r="3.4" fill="#E9A7A7" opacity=".5"/>
-        <circle cx="62.6" cy="62" r="3.4" fill="#E9A7A7" opacity=".5"/>
-        <ellipse class="eye" cx="44.6" cy="57" rx="3.4" ry="4" fill="#4A3B3B"/>
-        <ellipse class="eye b" cx="55.4" cy="57" rx="3.4" ry="4" fill="#4A3B3B"/>
-        <circle cx="45.8" cy="55.6" r="1.1" fill="#FFFFFF" opacity=".9"/>
-        <circle cx="56.6" cy="55.6" r="1.1" fill="#FFFFFF" opacity=".9"/>
-        <path d="M47 65 q3 2.6 6 0" fill="none" stroke="#4A3B3B" stroke-width="1.7" stroke-linecap="round" opacity=".75"/>
-      </svg>
-    </div>
-
     <div class="floor" aria-hidden="true"></div>
 
-    <div class="doors" role="tablist" aria-label="부서 선택">
-      <button class="door" role="tab" aria-selected="true" aria-controls="room-work" data-room="work" data-bubble="작업실이에요. 오늘의 루틴은 제가 챙겨 두었어요.">
-        <span class="ico" aria-hidden="true">🖥️</span><span class="nm">작업실</span>
+    <div class="desks" role="group" aria-label="AI 선택">
+      <!-- 체리 -->
+      <button class="st" data-agent="cherry" aria-pressed="true" aria-label="체리, 개인 비서">
+        <span class="fig" aria-hidden="true">
+          <svg class="char" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="pinkBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#F9CFCF"/>
+                <stop offset="100%" stop-color="#ECABAB"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="#E5A2A2" stroke-linecap="round" opacity=".6">
+              <path d="M50 4 V10" stroke-width="7.5"/>
+              <path d="M37 22 H63" stroke-width="11"/>
+              <path d="M50 30 L21 86" stroke-width="13"/>
+              <path d="M50 30 L79 86" stroke-width="13"/>
+            </g>
+            <g fill="none" stroke="url(#pinkBody)" stroke-linecap="round">
+              <path d="M50 4 V10" stroke-width="6.5"/>
+              <path d="M37 22 H63" stroke-width="9.5"/>
+              <path d="M50 30 L21 86" stroke-width="11.5"/>
+              <path d="M50 30 L79 86" stroke-width="11.5"/>
+            </g>
+            <circle cx="37.4" cy="62" r="3.4" fill="#E9A7A7" opacity=".5"/>
+            <circle cx="62.6" cy="62" r="3.4" fill="#E9A7A7" opacity=".5"/>
+            <ellipse class="eye" cx="44.6" cy="57" rx="3.4" ry="4" fill="#4A3B3B"/>
+            <ellipse class="eye b" cx="55.4" cy="57" rx="3.4" ry="4" fill="#4A3B3B"/>
+            <circle cx="45.8" cy="55.6" r="1.1" fill="#FFFFFF" opacity=".9"/>
+            <circle cx="56.6" cy="55.6" r="1.1" fill="#FFFFFF" opacity=".9"/>
+            <path d="M47 65 q3 2.6 6 0" fill="none" stroke="#4A3B3B" stroke-width="1.7" stroke-linecap="round" opacity=".75"/>
+          </svg>
+        </span>
+        <span class="desk" aria-hidden="true"><i class="mug"></i><i class="mon"></i></span>
+        <span class="plate"><b class="nm">체리</b><span class="pill" data-s="idle"><i></i><span class="pl">대기 중</span></span></span>
       </button>
-      <button class="door" role="tab" aria-selected="false" aria-controls="room-schedule" data-room="schedule" data-bubble="일정판이에요. 다음 루틴까지 같이 세고 있어요.">
-        <span class="ico" aria-hidden="true">📅</span><span class="nm">일정판</span>
+
+      <!-- ChatGPT -->
+      <button class="st" data-agent="chatgpt" aria-pressed="false" aria-label="ChatGPT">
+        <span class="fig" aria-hidden="true">
+          <svg class="char" viewBox="0 0 100 100">
+            <defs>
+              <linearGradient id="tealBody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#66D8B9"/>
+                <stop offset="100%" stop-color="#12A47F"/>
+              </linearGradient>
+            </defs>
+            <path d="M30 66 L23 89 L49 74 Z" fill="#1AA484"/>
+            <rect x="13" y="17" width="74" height="58" rx="19" fill="url(#tealBody)" stroke="#0C8F6F" stroke-opacity=".35" stroke-width="2"/>
+            <circle cx="31" cy="55" r="3.6" fill="#8FEBD2" opacity=".55"/>
+            <circle cx="69" cy="55" r="3.6" fill="#8FEBD2" opacity=".55"/>
+            <ellipse class="eye" cx="40" cy="45" rx="3.5" ry="4.2" fill="#123F35"/>
+            <ellipse class="eye b" cx="60" cy="45" rx="3.5" ry="4.2" fill="#123F35"/>
+            <circle cx="41.2" cy="43.6" r="1.1" fill="#FFFFFF" opacity=".9"/>
+            <circle cx="61.2" cy="43.6" r="1.1" fill="#FFFFFF" opacity=".9"/>
+            <path d="M45 54 q5 4 10 0" fill="none" stroke="#123F35" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+          </svg>
+        </span>
+        <span class="desk" aria-hidden="true"><i class="mug"></i><i class="mon"></i></span>
+        <span class="plate"><b class="nm">ChatGPT</b><span class="pill" data-s="idle"><i></i><span class="pl">대기 중</span></span></span>
       </button>
-      <button class="door" role="tab" aria-selected="false" aria-controls="room-sns" data-room="sns" data-bubble="콘텐츠 스튜디오예요. 채널 다섯 곳을 한자리에 모았어요.">
-        <span class="ico" aria-hidden="true">📱</span><span class="nm">콘텐츠</span>
-      </button>
-      <button class="door" role="tab" aria-selected="false" aria-controls="room-archive" data-room="archive" data-bubble="서재예요. 요즘 해낸 일을 모아 두었어요.">
-        <span class="ico" aria-hidden="true">📚</span><span class="nm">서재</span>
+
+      <!-- Claude -->
+      <button class="st" data-agent="claude" aria-pressed="false" aria-label="Claude">
+        <span class="fig" aria-hidden="true">
+          <svg class="char" viewBox="0 0 100 100">
+            <g fill="none" stroke="#D97757" stroke-width="13" stroke-linecap="round">
+              <path d="M50 15 V85"/>
+              <path d="M18 33 L82 67"/>
+              <path d="M18 67 L82 33"/>
+            </g>
+            <g fill="none" stroke="#EFA88F" stroke-width="5.5" stroke-linecap="round" opacity=".75">
+              <path d="M50 19 V81"/>
+              <path d="M21 34.5 L79 65.5"/>
+              <path d="M21 65.5 L79 34.5"/>
+            </g>
+            <circle cx="50" cy="50" r="16.5" fill="#FAF7F2"/>
+            <ellipse class="eye" cx="44.6" cy="47.5" rx="3.1" ry="3.8" fill="#4A3B3B"/>
+            <ellipse class="eye b" cx="55.4" cy="47.5" rx="3.1" ry="3.8" fill="#4A3B3B"/>
+            <path d="M46.5 55 q3.5 3 7 0" fill="none" stroke="#4A3B3B" stroke-width="1.6" stroke-linecap="round" opacity=".72"/>
+          </svg>
+        </span>
+        <span class="desk" aria-hidden="true"><i class="mug"></i><i class="mon"></i></span>
+        <span class="plate"><b class="nm">Claude</b><span class="pill" data-s="idle"><i></i><span class="pl">대기 중</span></span></span>
       </button>
     </div>
+
+    <div class="bubble" id="bubble" aria-live="polite">
+      <span class="who">체리 · 불러오는 중</span>
+      <span class="txt" id="bubbleText">현황 파일을 불러오고 있어요.</span>
+    </div>
   </section>
+
+  <div class="sync" id="sync" data-s="load">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="msg" id="syncMsg">status.json 불러오는 중…</span>
+    <button type="button" id="refreshBtn">새로고침</button>
+  </div>
+
+  <section class="ai-cards" id="aiCards" aria-label="AI 현황 카드">
+    <article class="ai-card is-focus" data-agent="cherry">
+      <header>
+        <span class="av" data-a="cherry" aria-hidden="true">ㅊ</span>
+        <span class="who"><b>체리</b><small>개인 비서 · Pickle</small></span>
+        <span class="pill" data-s="idle"><i></i><span class="pl">대기 중</span></span>
+      </header>
+      <p class="now"><span class="lbl">지금</span><span class="task">현황을 불러오는 중이에요.</span></p>
+      <p class="empty-task">기록을 기다리는 중…</p>
+      <div class="cardfoot"><span class="upd">—</span><span class="file">status.json</span></div>
+    </article>
+    <article class="ai-card" data-agent="chatgpt">
+      <header>
+        <span class="av" data-a="chatgpt" aria-hidden="true">◍</span>
+        <span class="who"><b>ChatGPT</b><small>아이디어 · 초안 담당</small></span>
+        <span class="pill" data-s="idle"><i></i><span class="pl">대기 중</span></span>
+      </header>
+      <p class="now"><span class="lbl">지금</span><span class="task">대기 중 — 연결 대기</span></p>
+      <p class="empty-task">아직 기록이 없어요.</p>
+      <div class="cardfoot"><span class="upd">—</span><span class="file">status.json</span></div>
+    </article>
+    <article class="ai-card" data-agent="claude">
+      <header>
+        <span class="av" data-a="claude" aria-hidden="true">✳</span>
+        <span class="who"><b>Claude</b><small>글쓰기 · 코드 담당</small></span>
+        <span class="pill" data-s="idle"><i></i><span class="pl">대기 중</span></span>
+      </header>
+      <p class="now"><span class="lbl">지금</span><span class="task">대기 중 — 연결 대기</span></p>
+      <p class="empty-task">아직 기록이 없어요.</p>
+      <div class="cardfoot"><span class="upd">—</span><span class="file">status.json</span></div>
+    </article>
+  </section>
+
+  <nav class="rooms" role="tablist" aria-label="방 선택">
+    <button class="roomtab" role="tab" aria-selected="true" aria-controls="room-sns" data-room="sns">
+      <span class="ico" aria-hidden="true">📱</span><span class="nm">콘텐츠</span>
+    </button>
+    <button class="roomtab" role="tab" aria-selected="false" aria-controls="room-schedule" data-room="schedule">
+      <span class="ico" aria-hidden="true">📅</span><span class="nm">일정</span>
+    </button>
+    <button class="roomtab" role="tab" aria-selected="false" aria-controls="room-archive" data-room="archive">
+      <span class="ico" aria-hidden="true">📚</span><span class="nm">서재</span>
+    </button>
+    <button class="roomtab" role="tab" aria-selected="false" aria-controls="room-connect" data-room="connect">
+      <span class="ico" aria-hidden="true">🔌</span><span class="nm">연결</span>
+    </button>
+  </nav>
 
   <noscript><style>.panel{display:block!important;margin-bottom:12px}</style></noscript>
 
   <div class="panel-wrap">
 
-    <!-- 1. 작업실 -->
-    <section class="panel is-active" id="room-work" role="tabpanel" aria-label="작업실">
-      <h2>🖥️ 작업실</h2>
-      <p class="lead">규칙적으로 돌아가는 루틴과 진행 중인 비서 업무</p>
-      <ul class="tasks">
-        <li class="run">
-          <span class="dot" aria-hidden="true"></span>
-          <span class="txt"><b>아침 스캔</b><small>매일 04:47 · 메일·일정·할 일 훑기</small></span>
-          <span class="tag">자동</span>
-        </li>
-        <li>
-          <span class="dot" aria-hidden="true"></span>
-          <span class="txt"><b>출석 포인트</b><small>매일 10:15 · 적립 확인</small></span>
-          <span class="tag">자동</span>
-        </li>
-        <li>
-          <span class="dot" aria-hidden="true"></span>
-          <span class="txt"><b>일일 보고</b><small>매일 21:00 · 하루 정리</small></span>
-          <span class="tag">자동</span>
-        </li>
-        <li>
-          <span class="dot" aria-hidden="true"></span>
-          <span class="txt"><b>월말 시트</b><small>매월 말일 21:30 · 월간 정리</small></span>
-          <span class="tag">자동</span>
-        </li>
-        <li class="run">
-          <span class="dot" aria-hidden="true"></span>
-          <span class="txt"><b>체험단 · 후기 관리</b><small>진행 중 · 새 공고 확인과 후기 등록</small></span>
-          <span class="tag now">진행</span>
-        </li>
-      </ul>
-    </section>
-
-    <!-- 2. 일정판 -->
-    <section class="panel" id="room-schedule" role="tabpanel" aria-label="일정판">
-      <h2>📅 일정판</h2>
-      <p class="lead">지금 시각과 다음 루틴까지 남은 시간</p>
-      <div class="board">
-        <div class="bigclock">
-          <b id="bigTime">--:--:--</b>
-          <span id="bigDate">--</span>
-        </div>
-        <div class="countdown">
-          <div class="lbl">다음 루틴</div>
-          <div class="nm" id="cdName">계산 중</div>
-          <div class="t" id="cdTime">--:--:--</div>
-          <div class="at" id="cdAt">&nbsp;</div>
-        </div>
-      </div>
-      <ul class="rows" id="routineRows">
-        <li data-r="0"><span class="r-name">아침 스캔</span><span class="r-when">매일 04:47</span></li>
-        <li data-r="1"><span class="r-name">출석 포인트</span><span class="r-when">매일 10:15</span></li>
-        <li data-r="2"><span class="r-name">일일 보고</span><span class="r-when">매일 21:00</span></li>
-        <li data-r="3"><span class="r-name">월말 시트</span><span class="r-when">말일 21:30</span></li>
-        <li data-r="4"><span class="r-name">창업 지원사업 확인</span><span class="r-when">화 14:00</span></li>
-      </ul>
-    </section>
-
-    <!-- 3. 콘텐츠 스튜디오 -->
-    <section class="panel" id="room-sns" role="tabpanel" aria-label="콘텐츠 스튜디오">
+    <!-- 콘텐츠 -->
+    <section class="panel is-active" id="room-sns" role="tabpanel" aria-label="콘텐츠 스튜디오">
       <h2>📱 콘텐츠 스튜디오</h2>
       <p class="lead">운영 중인 채널 다섯 곳과 최근 작업</p>
       <div class="concept">
@@ -510,49 +605,413 @@
       </div>
       <h3 class="sec">최근 작업</h3>
       <ul class="notes">
+        <li><span class="pt" aria-hidden="true">●</span><span class="t">샤오홍슈 노트 5건 발행 — 잠실 · 김삼보 · 백소정 · 삼층로비 · 에스테틱</span></li>
+        <li><span class="pt" aria-hidden="true">●</span><span class="t">네이버 블로그 · 티스토리 이중 발행 형식 정리</span></li>
         <li><span class="pt" aria-hidden="true">●</span><span class="t">투파인드피터 잠실점 방문 콘텐츠</span></li>
-        <li><span class="pt" aria-hidden="true">●</span><span class="t">김삼보 부대찌개 동영상</span></li>
       </ul>
     </section>
 
-    <!-- 4. 서재 -->
+    <!-- 일정 -->
+    <section class="panel" id="room-schedule" role="tabpanel" aria-label="일정판">
+      <h2>📅 일정판</h2>
+      <p class="lead">지금 시각과 다음 루틴까지 남은 시간</p>
+      <div class="board">
+        <div class="bigclock">
+          <b id="bigTime">--:--:--</b>
+          <span id="bigDate">--</span>
+        </div>
+        <div class="countdown">
+          <div class="lbl">다음 루틴</div>
+          <div class="nm" id="cdName">계산 중</div>
+          <div class="t" id="cdTime">--:--:--</div>
+          <div class="at" id="cdAt">&nbsp;</div>
+        </div>
+      </div>
+      <ul class="rows" id="routineRows">
+        <li data-r="0"><span class="r-name">아침 스캔</span><span class="r-when">매일 04:47</span></li>
+        <li data-r="1"><span class="r-name">출석 포인트</span><span class="r-when">매일 10:15</span></li>
+        <li data-r="2"><span class="r-name">일일 보고</span><span class="r-when">매일 21:00</span></li>
+        <li data-r="3"><span class="r-name">월말 시트</span><span class="r-when">말일 21:30</span></li>
+        <li data-r="4"><span class="r-name">창업 지원사업 확인</span><span class="r-when">화 14:00</span></li>
+      </ul>
+    </section>
+
+    <!-- 서재 -->
     <section class="panel" id="room-archive" role="tabpanel" aria-label="서재">
       <h2>📚 서재</h2>
       <p class="lead">최근에 끝낸 일들 — 기록은 여기에 쌓입니다</p>
       <ul class="milestones">
         <li>
           <span class="num" aria-hidden="true">✓</span>
+          <span><b>레뷰 · 리뷰플레이스 블로그 연동</b><small>네이버 블로그 인증까지 완료</small></span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">✓</span>
+          <span><b>샤오홍슈 노트 5건 발행</b><small>Emma_ryu 노트 업로드</small></span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">✓</span>
+          <span><b>구글 캘린더 서울 시간대 정리</b><small>Asia/Seoul · 중복 공휴일 숨김</small></span>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">✓</span>
           <span><b>구매후기 22건 완료</b><small>후기 등록 마무리 · 적립 반영</small></span>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">✓</span>
-          <span><b>알라딘 램프데이 1일차 출석</b><small>연속 출석 시작</small></span>
-        </li>
-        <li>
-          <span class="num" aria-hidden="true">✓</span>
-          <span><b>샤오홍슈 2편 발행</b><small>Emma_ryu 노트 업로드</small></span>
         </li>
       </ul>
       <div class="empty-note">아직 비어 있는 선반은 다음 기록을 기다리고 있어요.</div>
     </section>
 
+    <!-- 연결 -->
+    <section class="panel" id="room-connect" role="tabpanel" aria-label="ChatGPT와 Claude 연결">
+      <h2>🔌 ChatGPT · Claude 연결</h2>
+      <p class="lead">status.json 한 파일만 고치면 위 현황판이 그대로 바뀝니다.</p>
+
+      <div class="urlbox">
+        <code id="statusUrl">https://emma910121-commits.github.io/Cherry-office/status.json</code>
+        <button type="button" class="copybtn" data-copy="statusUrl">복사</button>
+      </div>
+      <p class="hint">페이지는 열 때와 60초마다 이 주소를 다시 읽습니다. 위 <b>새로고침</b> 버튼으로 즉시 갱신할 수도 있어요.</p>
+
+      <h3 class="sec">1 · 파일 형식 (지금 실제 값)</h3>
+      <div class="prewrap">
+        <pre class="code" id="schemaBlock">{
+  "cherry": {
+    "name": "체리",
+    "role": "개인 비서 · Pickle",
+    "status": "working",
+    "current_task": "지금 하는 일 한 줄",
+    "recent_tasks": [
+      { "title": "끝낸 일", "note": "한 줄 설명", "at": "2026-11-30" }
+    ],
+    "updated_at": "2026-11-30T20:36:00+09:00"
+  },
+  "chatgpt": { "name": "ChatGPT", "role": "아이디어 · 초안 담당", "status": "idle", "current_task": "대기 중 — 연결 대기", "recent_tasks": [], "updated_at": "2026-11-30T20:36:00+09:00" },
+  "claude":  { "name": "Claude",  "role": "글쓰기 · 코드 담당",  "status": "idle", "current_task": "대기 중 — 연결 대기", "recent_tasks": [], "updated_at": "2026-11-30T20:36:00+09:00" }
+}</pre>
+        <button type="button" class="copybtn" data-copy="schemaBlock">복사</button>
+      </div>
+      <p class="hint">status는 <code>working</code>(작업 중) · <code>idle</code>(대기 중) · <code>waiting</code>(확인 대기) 중 하나입니다.</p>
+
+      <h3 class="sec">2 · ChatGPT에 붙여넣을 프롬프트</h3>
+      <div class="prewrap">
+        <pre class="code" id="promptGpt">너는 내 '통합 AI 비서실'의 ChatGPT 담당자야.
+맡은 일: 아이디어, 초안, 자료 요약.
+
+작업을 마칠 때마다 아래 JSON 한 덩어리만 출력해. 인사말이나 설명 문장은 붙이지 마.
+
+{
+  "chatgpt": {
+    "name": "ChatGPT",
+    "role": "아이디어 · 초안 담당",
+    "status": "working",
+    "current_task": "지금 하는 일을 한 줄로",
+    "recent_tasks": [
+      { "title": "끝낸 일", "note": "한 줄 설명", "at": "2026-11-30" }
+    ],
+    "updated_at": "2026-11-30T20:30:00+09:00"
+  }
+}
+
+규칙
+1. status는 working / idle / waiting 중 하나만.
+2. current_task는 40자 안팎 한 줄.
+3. recent_tasks는 최근 것부터 최대 5개, 없으면 빈 배열.
+4. updated_at은 한국 시간 ISO 8601 (+09:00).
+5. 전화번호, 집주소, 고객 이름, 근무처 브랜드는 쓰지 마.
+6. 이 JSON은 https://emma910121-commits.github.io/Cherry-office/status.json 에서 chatgpt 항목을 통째로 바꾸는 값이야.</pre>
+        <button type="button" class="copybtn" data-copy="promptGpt">복사</button>
+      </div>
+
+      <h3 class="sec">3 · Claude에 붙여넣을 프롬프트</h3>
+      <div class="prewrap">
+        <pre class="code" id="promptClaude">너는 내 '통합 AI 비서실'의 Claude 담당자야.
+맡은 일: 글쓰기, 문서 정리, 코드.
+
+작업을 마칠 때마다 아래 JSON 한 덩어리만 출력해. 인사말이나 설명 문장은 붙이지 마.
+
+{
+  "claude": {
+    "name": "Claude",
+    "role": "글쓰기 · 코드 담당",
+    "status": "working",
+    "current_task": "지금 하는 일을 한 줄로",
+    "recent_tasks": [
+      { "title": "끝낸 일", "note": "한 줄 설명", "at": "2026-11-30" }
+    ],
+    "updated_at": "2026-11-30T20:30:00+09:00"
+  }
+}
+
+규칙
+1. status는 working / idle / waiting 중 하나만.
+2. current_task는 40자 안팎 한 줄.
+3. recent_tasks는 최근 것부터 최대 5개, 없으면 빈 배열.
+4. updated_at은 한국 시간 ISO 8601 (+09:00).
+5. 전화번호, 집주소, 고객 이름, 근무처 브랜드는 쓰지 마.
+6. 이 JSON은 https://emma910121-commits.github.io/Cherry-office/status.json 에서 claude 항목을 통째로 바꾸는 값이야.</pre>
+        <button type="button" class="copybtn" data-copy="promptClaude">복사</button>
+      </div>
+
+      <h3 class="sec">4 · status.json에 올리는 방법</h3>
+      <ol class="steps">
+        <li><b>자동</b> — Claude는 GitHub 연동(MCP), ChatGPT는 Custom GPT Action으로 이 저장소에 쓰기 권한을 주면 각자 파일을 직접 고칩니다.</li>
+        <li><b>간편</b> — 앱에서 받은 JSON 한 덩어리를 체리에게 보내면, 체리가 <code>status.json</code>에 합쳐서 올리고 바로 반영합니다.</li>
+        <li><b>수동</b> — GitHub에서 <code>status.json</code>을 열어 해당 항목만 고치고 커밋해도 됩니다.</li>
+      </ol>
+      <p class="hint">세 AI 모두 같은 파일을 쓰기 때문에, 현황판은 하나로 합쳐집니다.</p>
+    </section>
+
   </div>
 
-  <footer>체리 개인 비서실 · <span>ㅊ</span> Cherry</footer>
+  <footer>통합 AI 비서실 · <span>ㅊ</span> Cherry &middot; ChatGPT &middot; Claude</footer>
 </div>
 
 <script>
 (function(){
   "use strict";
 
-  /* ---------- 방 선택 / 캐릭터 이동 ---------- */
+  var STATUS_URL = './status.json';
+  var ORDER = ['cherry', 'chatgpt', 'claude'];
+  var LABEL = {working:'작업 중', idle:'대기 중', waiting:'확인 대기'};
+  var FALLBACK = {
+    cherry:{name:'체리', role:'개인 비서 · Pickle', status:'idle', current_task:'상태 파일을 기다리고 있어요.', recent_tasks:[], updated_at:null},
+    chatgpt:{name:'ChatGPT', role:'아이디어 · 초안 담당', status:'idle', current_task:'대기 중 — 연결 대기', recent_tasks:[], updated_at:null},
+    claude:{name:'Claude', role:'글쓰기 · 코드 담당', status:'idle', current_task:'대기 중 — 연결 대기', recent_tasks:[]}
+  };
+
   var stage = document.getElementById('stage');
-  var cherry = document.getElementById('cherry');
   var bubble = document.getElementById('bubble');
   var bubbleText = document.getElementById('bubbleText');
-  var doors = Array.prototype.slice.call(document.querySelectorAll('.door'));
+  var cardsBox = document.getElementById('aiCards');
+  var syncBox = document.getElementById('sync');
+  var syncMsg = document.getElementById('syncMsg');
+  var schemaBlock = document.getElementById('schemaBlock');
+
+  var data = null;
+  var selected = 'cherry';
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function agent(key){
+    var raw = (data && data[key]) || {};
+    var f = FALLBACK[key];
+    var st = raw.status;
+    return {
+      name: raw.name || f.name,
+      role: raw.role || f.role,
+      status: (st === 'working' || st === 'waiting' || st === 'idle') ? st : f.status,
+      current_task: raw.current_task || f.current_task,
+      recent_tasks: Array.isArray(raw.recent_tasks) ? raw.recent_tasks : [],
+      updated_at: raw.updated_at || null
+    };
+  }
+
+  function shortDate(v){
+    var s = String(v || '');
+    var m = s.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (m) return parseInt(m[2],10) + '/' + parseInt(m[3],10);
+    return s;
+  }
+
+  function relTime(iso){
+    if (!iso) return '';
+    var t = Date.parse(iso);
+    if (isNaN(t)) return '';
+    var diff = Date.now() - t;
+    var min = Math.floor(diff / 60000);
+    if (min < 1) return '방금';
+    if (min < 60) return min + '분 전';
+    if (min < 1440) return Math.floor(min / 60) + '시간 전';
+    if (min < 10080) return Math.floor(min / 1440) + '일 전';
+    return shortDate(iso);
+  }
+
+  function recentHTML(list){
+    if (!list.length){
+      return '<p class="empty-task">아직 기록이 없어요 — 첫 작업을 기다리는 중.</p>';
+    }
+    var out = list.slice(0, 5).map(function(t){
+      if (typeof t === 'string'){
+        return '<li><span class="tx"><b>' + esc(t) + '</b></span></li>';
+      }
+      var title = t.title || t.task || t.name || '';
+      var note = t.note || t.detail || '';
+      var at = t.at || t.date || '';
+      return '<li><span class="tx"><b>' + esc(title) + '</b>' +
+        (note ? '<small>' + esc(note) + '</small>' : '') + '</span>' +
+        (at ? '<span class="at">' + esc(shortDate(at)) + '</span>' : '') + '</li>';
+    }).join('');
+    return '<ul class="recent">' + out + '</ul>';
+  }
+
+  function cardHTML(key){
+    var a = agent(key);
+    var glyph = key === 'cherry' ? 'ㅊ' : (key === 'chatgpt' ? '◍' : '✳');
+    return '<article class="ai-card' + (key === selected ? ' is-focus' : '') + '" data-agent="' + key + '">' +
+      '<header>' +
+        '<span class="av" data-a="' + key + '" aria-hidden="true">' + glyph + '</span>' +
+        '<span class="who"><b>' + esc(a.name) + '</b><small>' + esc(a.role) + '</small></span>' +
+        '<span class="pill" data-s="' + a.status + '"><i></i><span class="pl">' + LABEL[a.status] + '</span></span>' +
+      '</header>' +
+      '<p class="now"><span class="lbl">지금</span><span class="task">' + esc(a.current_task) + '</span></p>' +
+      recentHTML(a.recent_tasks) +
+      '<div class="cardfoot"><span class="upd">' + (a.updated_at ? '업데이트 ' + esc(relTime(a.updated_at)) : '업데이트 기록 없음') +
+        '</span><span class="file">status.json</span></div>' +
+    '</article>';
+  }
+
+  function renderDesks(){
+    ORDER.forEach(function(key){
+      var a = agent(key);
+      var btn = document.querySelector('.st[data-agent="' + key + '"]');
+      if (!btn) return;
+      var nm = btn.querySelector('.plate .nm');
+      var pill = btn.querySelector('.pill');
+      var pl = btn.querySelector('.pill .pl');
+      if (nm) nm.textContent = a.name;
+      if (pill) pill.setAttribute('data-s', a.status);
+      if (pl) pl.textContent = LABEL[a.status];
+      btn.setAttribute('aria-pressed', key === selected ? 'true' : 'false');
+      btn.setAttribute('aria-label', a.name + ', ' + LABEL[a.status] + ' — ' + a.current_task);
+    });
+  }
+
+  function renderCards(){
+    cardsBox.innerHTML = ORDER.map(cardHTML).join('');
+  }
+
+  function setBubble(){
+    var a = agent(selected);
+    var who = bubble.querySelector('.who');
+    if (who) who.textContent = a.name + ' · ' + LABEL[a.status];
+    if (bubbleText) bubbleText.textContent = a.current_task;
+    requestAnimationFrame(placeBubble);
+  }
+
+  function placeBubble(){
+    if (!bubble || !stage) return;
+    var st = document.querySelector('.st[data-agent="' + selected + '"]');
+    if (!st) return;
+    var sr = stage.getBoundingClientRect();
+    var r = st.getBoundingClientRect();
+    var cx = r.left - sr.left + r.width / 2;
+    var sr2 = stage.getBoundingClientRect();
+    bubble.style.bottom = (sr2.bottom - r.top + 10) + 'px';
+    var bw = bubble.offsetWidth;
+    var half = bw / 2;
+    var left = cx;
+    if (left - half < 8) left = half + 8;
+    if (left + half > sr.width - 8) left = sr.width - 8 - half;
+    bubble.style.left = left + 'px';
+    bubble.style.setProperty('--shift', (cx - left) + 'px');
+  }
+
+  function selectAgent(key, scroll){
+    if (ORDER.indexOf(key) < 0) return;
+    selected = key;
+    renderDesks();
+    Array.prototype.forEach.call(cardsBox.querySelectorAll('.ai-card'), function(c){
+      c.classList.toggle('is-focus', c.getAttribute('data-agent') === key);
+    });
+    setBubble();
+    if (scroll){
+      var card = cardsBox.querySelector('.ai-card[data-agent="' + key + '"]');
+      if (card) card.scrollIntoView({behavior:'smooth', block:'nearest'});
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.st'), function(btn, i){
+    btn.addEventListener('click', function(){ selectAgent(btn.getAttribute('data-agent'), true); });
+    btn.addEventListener('keydown', function(e){
+      var next = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % 3;
+      if (e.key === 'ArrowLeft') next = (i + 2) % 3;
+      if (next !== null){
+        e.preventDefault();
+        var list = document.querySelectorAll('.st');
+        selectAgent(list[next].getAttribute('data-agent'), false);
+        list[next].focus();
+      }
+    });
+  });
+
+  /* ---------- status.json ---------- */
+  function syncState(kind, msg){
+    syncBox.setAttribute('data-s', kind);
+    syncMsg.textContent = msg;
+  }
+
+  function renderSchema(){
+    if (!schemaBlock || !data) return;
+    var obj = {};
+    ORDER.forEach(function(key){
+      var a = agent(key);
+      obj[key] = {
+        name: a.name,
+        role: a.role,
+        status: a.status,
+        current_task: a.current_task,
+        recent_tasks: a.recent_tasks.length ? a.recent_tasks : [],
+        updated_at: a.updated_at || '2026-11-30T20:36:00+09:00'
+      };
+    });
+    try { schemaBlock.textContent = JSON.stringify(obj, null, 2); } catch(e){}
+  }
+
+  function load(){
+    syncState('load', 'status.json 불러오는 중…');
+    var url = STATUS_URL + '?t=' + Date.now();
+    fetch(url, {cache: 'no-store'})
+      .then(function(res){
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function(json){
+        data = json && typeof json === 'object' ? json : {};
+        refreshAll();
+        var stamp = new Date().toLocaleTimeString('ko-KR', {timeZone:'Asia/Seoul', hour:'2-digit', minute:'2-digit', hour12:false});
+        syncState('ok', '동기화 ' + stamp + ' · status.json ' + ORDER.length + '명');
+      })
+      .catch(function(err){
+        if (!data){
+          data = {};
+          refreshAll();
+        }
+        syncState('err', 'status.json을 불러오지 못했어요 (' + (err && err.message ? err.message : '오류') + ') — 파일 주소를 확인해 주세요.');
+      });
+  }
+
+  function refreshAll(){
+    renderDesks();
+    renderCards();
+    setBubble();
+    renderSchema();
+    updateRelative();
+  }
+
+  function updateRelative(){
+    if (!data) return;
+    ORDER.forEach(function(key){
+      var a = agent(key);
+      var card = cardsBox.querySelector('.ai-card[data-agent="' + key + '"] .upd');
+      if (card) card.textContent = a.updated_at ? '업데이트 ' + relTime(a.updated_at) : '업데이트 기록 없음';
+    });
+  }
+
+  var refreshBtn = document.getElementById('refreshBtn');
+  if (refreshBtn) refreshBtn.addEventListener('click', load);
+
+  load();
+  setInterval(load, 60000);
+  setInterval(updateRelative, 30000);
+
+  /* ---------- 방 선택 ---------- */
+  var roomTabs = Array.prototype.slice.call(document.querySelectorAll('.roomtab'));
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
-  var current = 0;
 
   function panelFor(name){
     for (var i = 0; i < panels.length; i++){
@@ -561,62 +1020,65 @@
     return null;
   }
 
-  function placeCherry(){
-    var door = doors[current];
-    if (!door) return;
-    var sr = stage.getBoundingClientRect();
-    var dr = door.getBoundingClientRect();
-    var cx = dr.left - sr.left + dr.width / 2;
-
-    /* 캐릭터가 무대 밖으로 나가지 않게 */
-    var half = cherry.offsetWidth / 2;
-    if (cx < half + 6) cx = half + 6;
-    if (cx > sr.width - half - 6) cx = sr.width - half - 6;
-    cherry.style.left = cx + 'px';
-
-    /* 말풍선이 무대 밖으로 넘치지 않게 보정 */
-    var bw = bubble.offsetWidth;
-    var shift = 0;
-    if (cx - bw / 2 < 6) shift = 6 - (cx - bw / 2);
-    if (cx + bw / 2 > sr.width - 6) shift = (sr.width - 6) - (cx + bw / 2);
-    bubble.style.setProperty('--shift', shift + 'px');
-    bubble.style.setProperty('--shift-i', (-shift) + 'px');
-  }
-
-  function select(index, focusPanel){
-    if (index < 0 || index >= doors.length) return;
-    current = index;
-    doors.forEach(function(d, i){
-      d.setAttribute('aria-selected', i === index ? 'true' : 'false');
-    });
-    var name = doors[index].getAttribute('data-room');
+  function selectRoom(index, focusPanel){
+    if (index < 0 || index >= roomTabs.length) return;
+    roomTabs.forEach(function(t, i){ t.setAttribute('aria-selected', i === index ? 'true' : 'false'); });
+    var name = roomTabs[index].getAttribute('data-room');
     panels.forEach(function(p){ p.classList.remove('is-active'); });
     var target = panelFor(name);
     if (target){
       target.classList.add('is-active');
       if (focusPanel) target.scrollIntoView({behavior:'smooth', block:'nearest'});
     }
-    var line = doors[index].getAttribute('data-bubble');
-    if (line) bubbleText.textContent = line;
-    placeCherry();
   }
 
-  doors.forEach(function(d, i){
-    d.addEventListener('click', function(){ select(i, false); });
-    d.addEventListener('keydown', function(e){
+  roomTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ selectRoom(i, false); });
+    t.addEventListener('keydown', function(e){
       var next = null;
-      if (e.key === 'ArrowRight') next = (i + 1) % doors.length;
-      if (e.key === 'ArrowLeft') next = (i - 1 + doors.length) % doors.length;
+      if (e.key === 'ArrowRight') next = (i + 1) % roomTabs.length;
+      if (e.key === 'ArrowLeft') next = (i - 1 + roomTabs.length) % roomTabs.length;
       if (e.key === 'Home') next = 0;
-      if (e.key === 'End') next = doors.length - 1;
-      if (next !== null){ e.preventDefault(); select(next, false); doors[next].focus(); }
+      if (e.key === 'End') next = roomTabs.length - 1;
+      if (next !== null){ e.preventDefault(); selectRoom(next, false); roomTabs[next].focus(); }
     });
   });
 
-  var rt;
-  window.addEventListener('resize', function(){
-    clearTimeout(rt);
-    rt = setTimeout(placeCherry, 120);
+  /* ---------- 복사 ---------- */
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var src = document.getElementById(btn.getAttribute('data-copy'));
+      if (!src) return;
+      var text = src.tagName === 'CODE' ? src.textContent : src.textContent;
+      copyText(text).then(function(ok){
+        var old = btn.textContent;
+        btn.textContent = ok ? '복사됨 ✓' : '복사 실패';
+        btn.classList.add('done');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('done'); }, 1500);
+      });
+    });
   });
 
   /* ---------- KST 시간 ---------- */
@@ -624,7 +1086,6 @@
     timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit',
     hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false
   });
-  var kstWeek = new Intl.DateTimeFormat('ko-KR', {timeZone:'Asia/Seoul', weekday:'short'});
 
   function kstNow(){
     var parts = kstFmt.formatToParts(new Date());
@@ -642,7 +1103,6 @@
   }
 
   function pad(n){ return (n < 10 ? '0' : '') + n; }
-
   var WEEK = ['일','월','화','수','목','금','토'];
 
   /* ---------- 루틴 ---------- */
@@ -654,18 +1114,14 @@
     {name:'창업 지원사업 확인',  hh:14, mm:0,  kind:'tue'}
   ];
 
-  function pseudo(y, mo, d, hh, mm, ss){
-    return Date.UTC(y, mo - 1, d, hh, mm, ss || 0);
-  }
-  function daysInMonth(y, mo){
-    return new Date(Date.UTC(y, mo, 0)).getUTCDate();
-  }
+  function pseudo(y, mo, d, hh, mm, ss){ return Date.UTC(y, mo - 1, d, hh, mm, ss || 0); }
+  function daysInMonth(y, mo){ return new Date(Date.UTC(y, mo, 0)).getUTCDate(); }
 
   function nextRun(rt, now, nowMs){
-    var i, cand, dt;
+    var i, cand, dt, y, mo;
     if (rt.kind === 'lastday'){
       for (i = 0; i < 14; i++){
-        var y = now.y, mo = now.mo + i;
+        y = now.y; mo = now.mo + i;
         while (mo > 12){ mo -= 12; y += 1; }
         cand = pseudo(y, mo, daysInMonth(y, mo), rt.hh, rt.mm, 0);
         if (cand > nowMs) return cand;
@@ -708,7 +1164,6 @@
       var at = nextRun(routines[i], now, nowMs);
       if (at !== null && (best === null || at < best)){ best = at; bestIdx = i; }
     }
-
     if (best !== null && bestIdx >= 0){
       var left = Math.max(0, Math.floor((best - nowMs) / 1000));
       var hh = Math.floor(left / 3600), mm = Math.floor((left % 3600) / 60), ss = left % 60;
@@ -726,11 +1181,18 @@
   tick();
   setInterval(tick, 1000);
 
-  /* 첫 배치 */
-  function boot(){ placeCherry(); }
+  /* 배치 */
+  function boot(){
+    placeBubble();
+  }
   if (document.readyState === 'complete') boot();
   else window.addEventListener('load', boot);
   setTimeout(boot, 60);
+  var rt;
+  window.addEventListener('resize', function(){
+    clearTimeout(rt);
+    rt = setTimeout(placeBubble, 120);
+  });
 })();
 </script>
 </body>
