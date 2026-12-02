@@ -95,5 +95,13 @@
       }
     ],
     "updated_at": "2026-11-30T22:18:00+09:00"
+  },
+  "gemini": {
+    "name": "Gemini",
+    "role": "리서치 · 트렌드 담당",
+    "status": "idle",
+    "current_task": "대기 중 — 연결 대기",
+    "recent_tasks": [],
+    "updated_at": "2026-12-02T20:35:00+09:00"
   }
 }
